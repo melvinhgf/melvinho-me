@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <!-- Core Meta Tags (Declared first for proper parsing within the first 1024 bytes) -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melvin Ho, IHRP-CA, CHRA® | Professional Webpage</title>
+    <meta name="description" content="Melvin Ho (IHRP-CA, CHRA®, WSQ ACLP) — Residential Life Advisor, Adult Education & Human Capital Specialist in Singapore.">
+
+    <!-- Google tag (gtag.js) - GA4 (Intact & Current) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZCRSBQ4CTS"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-ZCRSBQ4CTS');
+    </script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        indigo: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81'
+                        },
+                        sky: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1'
+                        },
+                        violet: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            600: '#7c3aed',
+                            700: '#6d28d9'
+                        },
+                        slate: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Instrument Serif', 'Georgia', 'serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Google Fonts: Inter, Plus Jakarta Sans & Instrument Serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Hide scrollbars cleanly for horizontal pill navigation */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* 2027 Bento Surface & Elevation */
+        .bento-card {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.25s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Smooth Tab Panel Entrance */
+        @keyframes panelReveal {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .panel-animate {
+            animation: panelReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Respect User Reduced Motion Preference */
+        @media (prefers-reduced-motion: reduce) {
+            .bento-card,
+            .panel-animate {
+                transition: none !important;
+                animation: none !important;
+                transform: none !important;
+            }
+        }
+
+        /* Subtle Dot Grid Background Accent */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(99, 102, 241, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .dark .bg-grid-pattern {
+            background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+        }
+
+        /* Active Segmented Pill Styling */
+        .tab-btn[aria-selected="true"] {
+            background-color: #4f46e5;
+            color: #ffffff;
+            box-shadow: 0 4px 12px -2px rgba(79, 70, 229, 0.35);
+        }
+        .dark .tab-btn[aria-selected="true"] {
+            background-color: #6366f1;
+            color: #ffffff;
+            box-shadow: 0 4px 14px -2px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Active Portfolio Filter Pill */
+        .filter-btn.active {
+            background-color: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+        }
+        .dark .filter-btn.active {
+            background-color: #f8fafc;
+            color: #0f172a;
+            border-color: #f8fafc;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+    </style>
+
+    <!-- Prevent Flash of Wrong Theme on Load -->
+    <script>
+        (function() {
+            try {
+                const savedTheme = localStorage.getItem('melvinho-theme');
+                if (savedTheme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {
+                // Ignore storage restrictions
+            }
+        })();
+    </script>
+</head>
+
+<body class="min-h-screen flex flex-col bg-[#fafaf9] dark:bg-slate-950 text-slate-800 dark:text-slate-200 selection:bg-indigo-600 selection:text-white transition-colors duration-300 antialiased">
+
+    <!-- ================================================================ -->
+    <!-- STICKY GLASS HEADER                                              -->
+    <!-- ================================================================ -->
+    <header class="sticky top-0 z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Brand Identity -->
+            <a href="#about" onclick="switchTab('about')" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-500 to-sky-500 flex items-center justify-center font-bold text-sm tracking-wider text-white shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+                    HGF
+                </div>
+                <div class="leading-tight">
+                    <span class="font-bold text-base sm:text-lg text-slate-900 dark:text-white tracking-tight block">Melvin Ho</span>
+                    <span class="text-[11px] sm:text-xs text-indigo-600 dark:text-indigo-400 font-semibold block">IHRP-CA, CHRA® · WSQ ACLP</span>
+                </div>
+            </a>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <!-- Dark / Light Mode Toggle -->
+                <button id="themeToggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle light/dark mode" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-indigo-300 dark:hover:border-indigo-700 hover:text-indigo-600 dark:hover:text-indigo-400 transition flex items-center justify-center">
+                    <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
+                </button>
+
+                <!-- LinkedIn Quick Link -->
+                <a href="https://www.linkedin.com/in/melvinhgf" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn Profile" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-indigo-300 dark:hover:border-indigo-700 hover:text-indigo-600 dark:hover:text-indigo-400 transition flex items-center justify-center">
+                    <i class="fa-brands fa-linkedin-in text-sm"></i>
+                </a>
+
+                <!-- Primary Contact CTA -->
+                <a href="mailto:hgf.melvin@gmail.com" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white shadow-sm transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                    <span>Contact</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================================================================ -->
+    <!-- MAIN CONTENT CONTAINER                                           -->
+    <!-- ================================================================ -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
+
+        <!-- ============================================================ -->
+        <!-- 2027 BENTO HERO SECTION                                      -->
+        <!-- ============================================================ -->
+        <section aria-label="Executive Profile Overview" class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+
+            <!-- Primary Editorial Intro Tile (8 Columns) -->
+            <div class="lg:col-span-8 bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 lg:p-9 border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden bg-grid-pattern flex flex-col justify-between gap-6">
+                <!-- Subtle Ambient Corner Glow -->
+                <div class="absolute -right-24 -top-24 w-72 h-72 bg-indigo-100/70 dark:bg-indigo-900/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="space-y-5 relative z-10">
+                    <!-- Current Role Status Pill -->
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/70">
+                        <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+                        <span>Residential Life Advisor (Deputy Manager) · SUTD</span>
+                    </div>
+
+                    <!-- Display Name & Positioning -->
+                    <div>
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.1]">
+                            Melvin Ho <span class="text-slate-400 dark:text-slate-500 font-semibold text-2xl sm:text-3xl lg:text-4xl block sm:inline sm:ml-2 mt-1 sm:mt-0">(何广福)</span>
+                        </h1>
+                        <p class="text-base sm:text-lg text-indigo-600 dark:text-indigo-400 font-semibold mt-2.5">
+                            Adult Education &amp; Human Capital Specialist · Student Development Leader
+                        </p>
+                    </div>
+
+                    <!-- Editorial Motto Block -->
+                    <blockquote class="border-l-4 border-indigo-500 pl-4 py-1 space-y-1">
+                        <p class="font-serif italic text-xl sm:text-2xl text-slate-800 dark:text-slate-100 leading-snug">
+                            "Using Life To Influence Lives."
+                        </p>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Educator by birth, molecular biologist by training, and community builder at heart.
+                        </p>
+                    </blockquote>
+                </div>
+
+                <!-- Hero Action Bar -->
+                <div class="flex flex-wrap items-center gap-3 pt-2 relative z-10">
+                    <button onclick="switchTab('projects', true)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-md shadow-indigo-600/20 transition-all active:scale-[0.98]">
+                        <i class="fa-solid fa-folder-open text-xs"></i>
+                        <span>Explore Portfolio</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+
+                    <button onclick="copyEmail()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold border border-slate-200/80 dark:border-slate-700 transition-all active:scale-[0.98]">
+                        <i class="fa-regular fa-copy text-xs text-indigo-600 dark:text-indigo-400"></i>
+                        <span>hgf.melvin@gmail.com</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Portrait & Credentials Tile (4 Columns) -->
+            <div class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-5">
+                <div class="flex flex-row lg:flex-col items-center lg:items-start gap-5">
+                    <!-- Portrait -->
+                    <div class="relative shrink-0">
+                        <div class="w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 rounded-2xl overflow-hidden border-2 border-indigo-200 dark:border-indigo-800 bg-slate-100 dark:bg-slate-800 shadow-md">
+                            <img src="https://melvinho.me/facepic.png"
+                                 alt="Melvin Ho Profile Picture"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/256x256/e0e7ff/4338ca?text=MH';"
+                                 class="w-full h-full object-cover object-top">
+                        </div>
+                        <span class="absolute -bottom-2 -right-2 px-2.5 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-slate-900 dark:bg-indigo-600 text-white shadow">
+                            SG
+                        </span>
+                    </div>
+
+                    <!-- Core Credential Pills -->
+                    <div class="space-y-2.5 w-full">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Credentials</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/70">
+                                <i class="fa-solid fa-graduation-cap mr-1"></i>WSQ ACLP
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/70">
+                                <i class="fa-solid fa-award mr-1"></i>IHRP-CA
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 border border-violet-200/80 dark:border-violet-800/70">
+                                <i class="fa-solid fa-certificate mr-1"></i>CHRA®
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Direct Contact Details -->
+                <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-location-dot text-indigo-500 w-4 text-center"></i>
+                        <span>Singapore</span>
+                    </div>
+                    <a href="https://www.linkedin.com/in/melvinhgf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between group hover:text-indigo-600 dark:hover:text-indigo-400 transition">
+                        <span class="flex items-center gap-3 truncate">
+                            <i class="fa-brands fa-linkedin text-indigo-500 w-4 text-center"></i>
+                            <span class="truncate">linkedin.com/in/melvinhgf</span>
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px] opacity-60 group-hover:opacity-100"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Credibility Bento Strip: 3 Highlight Tiles (4 Columns Each) -->
+            <div class="lg:col-span-4 bento-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 flex items-center justify-center font-extrabold text-base shrink-0 border border-slate-200/70 dark:border-slate-700">
+                    15+
+                </div>
+                <div class="min-w-0">
+                    <p class="text-sm font-bold text-slate-900 dark:text-white truncate">Years of Impact</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">Education, Higher-Ed Leadership &amp; Community</p>
+                </div>
+            </div>
+
+            <a href="https://nexus.accredify.io/verify?id=019e20a5-d644-721c-91d2-a48998c1ac24" target="_blank" rel="noopener noreferrer" class="lg:col-span-4 bento-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 shadow-sm flex items-center gap-4 group">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-lg shrink-0 shadow-sm shadow-indigo-600/20">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <p class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors flex items-center gap-1.5">
+                        <span class="truncate">IHRP Workplace Learning Champion</span>
+                        <i class="fa-solid fa-circle-check text-indigo-500 text-xs shrink-0" title="Verified via Accredify"></i>
+                    </p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">Workplace Coaching &amp; OJT Blueprint Design</p>
+                </div>
+            </a>
+
+            <div class="lg:col-span-4 bento-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-lg shrink-0 shadow-sm shadow-sky-600/20">
+                    <i class="fa-solid fa-certificate"></i>
+                </div>
+                <div class="min-w-0">
+                    <p class="text-sm font-bold text-slate-900 dark:text-white truncate">WSQ ACLP Certified</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">Advanced Certificate in Learning &amp; Performance</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- STICKY FLOATING SEGMENTED PILL NAVIGATION                    -->
+        <!-- ============================================================ -->
+        <div id="nav-anchor" class="sticky top-[72px] z-40">
+            <nav role="tablist" aria-label="Portfolio Sections" class="bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl p-1.5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center gap-1 overflow-x-auto no-scrollbar">
+                <button role="tab" aria-selected="true" aria-controls="content-about" id="tab-about" onclick="switchTab('about')" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap flex items-center gap-2 shrink-0">
+                    <i class="fa-solid fa-user text-xs"></i>
+                    <span>Overview</span>
+                </button>
+                <button role="tab" aria-selected="false" aria-controls="content-experience" id="tab-experience" onclick="switchTab('experience')" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap flex items-center gap-2 shrink-0">
+                    <i class="fa-solid fa-briefcase text-xs"></i>
+                    <span>Career Highlights</span>
+                </button>
+                <button role="tab" aria-selected="false" aria-controls="content-projects" id="tab-projects" onclick="switchTab('projects')" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap flex items-center gap-2 shrink-0">
+                    <i class="fa-solid fa-folder-open text-xs"></i>
+                    <span>Portfolio Showcase</span>
+                </button>
+                <button role="tab" aria-selected="false" aria-controls="content-education" id="tab-education" onclick="switchTab('education')" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap flex items-center gap-2 shrink-0">
+                    <i class="fa-solid fa-graduation-cap text-xs"></i>
+                    <span>Education &amp; Certs</span>
+                </button>
+                <button role="tab" aria-selected="false" aria-controls="content-skills" id="tab-skills" onclick="switchTab('skills')" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap flex items-center gap-2 shrink-0">
+                    <i class="fa-solid fa-layer-group text-xs"></i>
+                    <span>Skills Matrix</span>
+                </button>
+                <button role="tab" aria-selected="false" aria-controls="content-honors" id="tab-honors" onclick="switchTab('honors')" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all whitespace-nowrap flex items-center gap-2 shrink-0">
+                    <i class="fa-solid fa-trophy text-xs"></i>
+                    <span>Honours &amp; Languages</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB 1: ABOUT & OVERVIEW                                      -->
+        <!-- ============================================================ -->
+        <section id="content-about" role="tabpanel" aria-labelledby="tab-about" class="tab-content panel-animate space-y-6">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                        <i class="fa-solid fa-compass text-indigo-600 dark:text-indigo-400"></i>
+                        <span>Professional Profile &amp; Summary</span>
+                    </h2>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Executive Overview</span>
+                </div>
+                <p class="text-slate-700 dark:text-slate-300 leading-relaxed text-[15px]">
+                    I am a versatile professional with over 15 years of experience across education, higher education administration, adult learning, human capital development, and community engagement. Guided by the philosophy of <strong class="text-slate-900 dark:text-white">"Using Life To Influence Lives,"</strong> my journey spans formal pedagogy in secondary and tertiary institutions, university residential advisor leadership, and grassroots community governance.
+                </p>
+                <p class="text-slate-700 dark:text-slate-300 leading-relaxed text-[15px]">
+                    Currently serving as <strong class="text-slate-900 dark:text-white">Residential Life Advisor (Deputy Manager) at Singapore University of Technology and Design (SUTD)</strong>, I integrate evidence-based student development frameworks, pastoral care, and leadership training. My recent qualifications — including the <strong class="text-slate-900 dark:text-white">Graduate Certificate in Innovative Approaches to Adult Learning (SUSS)</strong>, <strong class="text-slate-900 dark:text-white">IHRP Workplace Learning Champion Role Badge</strong>, and <strong class="text-slate-900 dark:text-white">WSQ Advanced Certificate in Learning &amp; Performance (ACLP)</strong> — enable me to bridge adult education pedagogy with human capital alignment, capability building, and workplace learning blueprints.
+                </p>
+            </div>
+
+            <!-- 3 Core Pillars Bento Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bento-card bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-900 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Adult Education &amp; Learning</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Expertise in adult learning &amp; ACLP certified facilitation, workplace coaching, learning needs analysis, OJT blueprinting, competency-based assessment, and technology-enhanced blended learning delivery.
+                    </p>
+                </div>
+
+                <div class="bento-card bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 border border-sky-100 dark:border-sky-900 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Human Capital Strategy</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        IHRP-CA and CHRA® credentialed in competency mapping, talent acquisition proposals, workplace conflict resolution, and total rewards strategy implementation.
+                    </p>
+                </div>
+
+                <div class="bento-card bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-violet-50 dark:bg-violet-950/70 text-violet-600 dark:text-violet-400 border border-violet-100 dark:border-violet-900 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-hands-holding-child"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Student Life &amp; Community</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Holistic residential life management, character and leadership training, crisis pastoral care, and multi-constituency grassroots stakeholder mobilisation.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 2: CAREER HIGHLIGHTS (CURATED NARRATIVE + ACCORDION)     -->
+        <!-- ============================================================ -->
+        <section id="content-experience" role="tabpanel" aria-labelledby="tab-experience" class="tab-content hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                        <i class="fa-solid fa-briefcase text-indigo-600 dark:text-indigo-400"></i>
+                        <span>Career Highlights</span>
+                    </h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Core leadership, higher education, and pedagogy appointments.</p>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                    15+ Years Track Record
+                </span>
+            </div>
+
+            <!-- Core Leadership & Education Timeline -->
+            <div class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 sm:ml-4 pl-6 sm:pl-8 space-y-5">
+
+                <!-- SUTD (Current) -->
+                <article class="relative">
+                    <div class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-[#fafaf9] dark:ring-slate-950"></div>
+                    <div class="bento-card bg-white dark:bg-slate-900 rounded-2xl p-6 border border-indigo-200/80 dark:border-indigo-900/70 shadow-sm space-y-3">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Residential Life Advisor (Deputy Manager)</h3>
+                                <p class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">Singapore University of Technology and Design (SUTD)</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                                April 2026 – Present
+                            </span>
+                        </div>
+                        <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2 list-disc list-outside ml-4">
+                            <li>Conduct leadership, character development, and skill training programmes for Residential College and hostel residents.</li>
+                            <li>Provide timely and empathetic pastoral support and manage critical student incidents and residential wellness.</li>
+                            <li>Lead investigations into hostel-related offences and support departmental disciplinary processes.</li>
+                            <li>Facilitate and lead Residential College living-learning activities and university-wide engagement programmes.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- People's Association CM -->
+                <article class="relative">
+                    <div class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-sky-500 ring-4 ring-[#fafaf9] dark:ring-slate-950"></div>
+                    <div class="bento-card bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Constituency Manager</h3>
+                                <p class="text-sm font-semibold text-sky-600 dark:text-sky-400">People's Association</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                May 2023 – October 2024 · 1 yr 6 mos
+                            </span>
+                        </div>
+                        <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2 list-disc list-outside ml-4">
+                            <li>Supported three grassroots organisations concurrently in planning and executing community outreach projects.</li>
+                            <li>Managed financial budget controls, expenditure statements, and evaluation reports for public fund optimization.</li>
+                            <li>Provided comprehensive administrative and logistical support to committee leadership.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- NTU Graduate College -->
+                <article class="relative">
+                    <div class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-indigo-400 ring-4 ring-[#fafaf9] dark:ring-slate-950"></div>
+                    <div class="bento-card bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Assistant Manager</h3>
+                                <p class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">NTU Graduate College, Nanyang Technological University</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                April 2022 – April 2023 · 1 yr 1 mo
+                            </span>
+                        </div>
+                        <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2 list-disc list-outside ml-4">
+                            <li>Coordinated across 18 Colleges and Schools to implement the university student management system for Master's and PhD programmes.</li>
+                            <li>Provided secretariat support to the NTU Graduate College Executive Committee and enhanced institutional web operations.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Collapsible Drawer for Interim & Industry Experience (2015–2022) -->
+                <div class="relative">
+                    <div class="absolute -left-[33px] sm:-left-[41px] top-5 w-4 h-4 rounded-full bg-slate-300 dark:bg-slate-700 ring-4 ring-[#fafaf9] dark:ring-slate-950"></div>
+                    <div class="bg-slate-50/90 dark:bg-slate-900/60 rounded-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden">
+                        <button type="button" onclick="toggleEarlierRoles()" id="earlierRolesBtn" aria-expanded="false" aria-controls="earlierRolesPanel" class="w-full px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-slate-100/70 dark:hover:bg-slate-800/50 transition">
+                            <div>
+                                <span class="text-sm font-bold text-slate-800 dark:text-slate-200 block">
+                                    Additional Community &amp; Industry Experience (2015 – 2022)
+                                </span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400">
+                                    5 roles · People's Association, IMDA Digital Ambassador, Hospitality &amp; Operations
+                                </span>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 shrink-0">
+                                <span id="earlierRolesLabel">Expand</span>
+                                <i id="earlierRolesChevron" class="fa-solid fa-chevron-down transition-transform duration-200"></i>
+                            </span>
+                        </button>
+
+                        <div id="earlierRolesPanel" class="hidden border-t border-slate-200/80 dark:border-slate-800 p-5 space-y-3">
+                            <div class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200/70 dark:border-slate-800 flex flex-wrap justify-between items-start gap-2">
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-900 dark:text-white">Constituency Management Executive (Temp)</h4>
+                                    <p class="text-xs font-medium text-slate-500 dark:text-slate-400">People's Association (Sengkang)</p>
+                                </div>
+                                <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Nov 2021 – Mar 2022 · 5 mos</span>
+                            </div>
+
+                            <div class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200/70 dark:border-slate-800 space-y-1.5">
+                                <div class="flex flex-wrap justify-between items-start gap-2">
+                                    <div>
+                                        <h4 class="text-sm font-bold text-slate-900 dark:text-white">Digital Ambassador</h4>
+                                        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Infocomm Media Development Authority (IMDA)</p>
+                                    </div>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Aug 2020 – Mar 2021 · 8 mos</span>
+                                </div>
+                                <p class="text-xs text-slate-600 dark:text-slate-300">Coached seniors on digital tool literacy and guided hawker merchants in e-payment digital adoption.</p>
+                            </div>
+
+                            <div class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200/70 dark:border-slate-800 flex flex-wrap justify-between items-start gap-2">
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-900 dark:text-white">Administrative Assistant (Housekeeping)</h4>
+                                    <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Sheraton Towers Singapore Hotel</p>
+                                </div>
+                                <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Jul 2019 – Jul 2020 · 1 yr 1 mo</span>
+                            </div>
+
+                            <div class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200/70 dark:border-slate-800 flex flex-wrap justify-between items-start gap-2">
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-900 dark:text-white">Operator (Admin &amp; Laundry)</h4>
+                                    <p class="text-xs font-medium text-slate-500 dark:text-slate-400">YR Industries Pte Ltd</p>
+                                </div>
+                                <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Aug 2017 – Feb 2019 · 1 yr 7 mos</span>
+                            </div>
+
+                            <div class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200/70 dark:border-slate-800 flex flex-wrap justify-between items-start gap-2">
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-900 dark:text-white">Personal Assistant</h4>
+                                    <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Everrise Furniture Maker</p>
+                                </div>
+                                <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Dec 2015 – Apr 2017 · 1 yr 5 mos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- St Joseph's Institution -->
+                <article class="relative">
+                    <div class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-[#fafaf9] dark:ring-slate-950"></div>
+                    <div class="bento-card bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Teacher (GCE O-Level Biology)</h3>
+                                <p class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">St Joseph's Institution (SJI)</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                                June 2008 – November 2015 · 7 yrs 6 mos
+                            </span>
+                        </div>
+                        <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2 list-disc list-outside ml-4">
+                            <li>Biology Coordinator for Sec 3 &amp; 4 Integrated Programme Science.</li>
+                            <li>Overall Teacher-In-Charge of NCC Air Uniformed Group; SJI Anniversary Parades Chairman (2012–2015).</li>
+                            <li>Overseas Residential Programme (ORP) Coordinator and International Exchange Mentor.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Catholic Junior College -->
+                <article class="relative">
+                    <div class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-[#fafaf9] dark:ring-slate-950"></div>
+                    <div class="bento-card bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-2.5">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Teacher (GCE A-Level Biology)</h3>
+                                <p class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">Catholic Junior College (CJC)</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                June 2005 – June 2008 · 3 yrs 1 mo
+                            </span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300">Awarded Special Award for Best Improvement in 2007 GCE A Level Results (Biology).</p>
+                    </div>
+                </article>
+
+                <!-- SAF -->
+                <article class="relative">
+                    <div class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-slate-500 ring-4 ring-[#fafaf9] dark:ring-slate-950"></div>
+                    <div class="bento-card bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-2.5">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">National Service (Full-Time &amp; Operationally-Ready)</h3>
+                                <p class="text-sm font-semibold text-slate-600 dark:text-slate-400">Singapore Armed Forces (SAF) – 39 SCE C Coy and 391 SCE A Coy</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                16 Years 4 Months Total Service
+                            </span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300">Awarded SAF Good Service Medal and National Service (NS) Medal.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 3: PORTFOLIO SHOWCASE (WITH INTERACTIVE FILTERS)         -->
+        <!-- ============================================================ -->
+        <section id="content-projects" role="tabpanel" aria-labelledby="tab-projects" class="tab-content hidden space-y-6">
+            <!-- Header + Interactive Filter Pills -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div class="space-y-1.5 max-w-2xl">
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Portfolio Showcase</h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Applied coursework submitted for the Graduate Diploma in Adult Learning (SUSS) and SkillsFuture Career Transition Programme (SCTP) in Human Capital Management.
+                    </p>
+                </div>
+
+                <!-- Category Filter Bar -->
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <button onclick="filterPortfolio('all', this)" class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 transition">
+                        All Work (7)
+                    </button>
+                    <button onclick="filterPortfolio('suss', this)" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-400 transition">
+                        SUSS GDALL (3)
+                    </button>
+                    <button onclick="filterPortfolio('sctp', this)" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-400 transition">
+                        SCTP HCM (4)
+                    </button>
+                </div>
+            </div>
+
+            <!-- SUSS GDALL Coursework Showcase Card -->
+            <div data-portfolio-group="suss" class="portfolio-group bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
+                <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+                    <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                        <i class="fa-solid fa-graduation-cap text-rose-600 dark:text-rose-400"></i>
+                        <span>SUSS GDALL Coursework Showcase</span>
+                    </h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Academic coursework submitted for the Graduate Diploma in Adult Learning (GDALL) Programme at SUSS.</p>
+                </div>
+
+                <!-- Sub-Card 1: Module BXL642 TMA (Indigo) -->
+                <article class="bento-card rounded-2xl p-6 border border-slate-200/90 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 bg-gradient-to-r from-white via-indigo-50/25 to-sky-50/30 dark:from-slate-900 dark:via-indigo-950/20 dark:to-slate-900 group">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div class="space-y-3 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-100/90 dark:bg-amber-950/70 text-amber-900 dark:text-amber-300 border border-amber-300/80 dark:border-amber-800 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-trophy text-amber-600 dark:text-amber-400"></i> Awarded 92 out of 100 (Highest Score)
+                                </span>
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                                    Module BXL642
+                                </span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">SUSS GCIAL TMA</span>
+                            </div>
+
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug">
+                                Teaching Seniors in a Digital Age: A Critical Examination of Social Distribution of Cognition and Geragogy in Singapore's Seniors Go Digital Programme
+                            </h4>
+
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                A Tutor-Marked Assessment (TMA) analysing the diversity of adult learners, experiential learning biographies, and contextual affordances. Grounded in major learning theories, adult education trends, self-directed learning, and reflective reframing of assumptions surrounding workplace learning contexts.
+                            </p>
+
+                            <!-- Key Framework Tags -->
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Geragogy</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Distributed Cognition</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Self-Directed Learning</span>
+                            </div>
+                        </div>
+
+                        <div class="shrink-0">
+                            <a href="https://melvinho.me/suss-bxl642-tma.html" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs sm:text-sm shadow-sm shadow-indigo-600/20 transition-all">
+                                <span>Explore BXL642 TMA</span>
+                                <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-0.5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Sub-Card 2: Module BXL642 ECA (Rose) -->
+                <article class="bento-card rounded-2xl p-6 border border-slate-200/90 dark:border-slate-800 hover:border-rose-300 dark:hover:border-rose-700 bg-gradient-to-r from-white via-rose-50/25 to-amber-50/25 dark:from-slate-900 dark:via-rose-950/20 dark:to-slate-900 group">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div class="space-y-3 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-100/90 dark:bg-amber-950/70 text-amber-900 dark:text-amber-300 border border-amber-300/80 dark:border-amber-800 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-trophy text-amber-600 dark:text-amber-400"></i> Grade A+ Awarded
+                                </span>
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
+                                    Module BXL642
+                                </span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">SUSS GCIAL ECA</span>
+                            </div>
+
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors leading-snug">
+                                Bridging the Pedagogical Design Gap: An Innovative Learning Solution for SATS Training Officers
+                            </h4>
+
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                An End-of-Course Assessment (ECA) transforming technical demonstrators into reflective pedagogical facilitators in high-stakes aviation ground handling. Grounded in <strong class="text-slate-900 dark:text-white">Bound &amp; Chia's 6PoLD Framework</strong>, Social Constructivism, Dialogic Facilitation, and NACE OJT Blueprints for SATS Ltd.
+                            </p>
+
+                            <!-- Key Framework Tags -->
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">6PoLD Framework</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Dialogic Facilitation</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">NACE OJT Blueprint</span>
+                            </div>
+                        </div>
+
+                        <div class="shrink-0">
+                            <a href="https://melvinho.me/suss-bxl642-eca.html" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs sm:text-sm shadow-sm shadow-rose-600/20 transition-all">
+                                <span>Explore BXL642 ECA</span>
+                                <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-0.5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Sub-Card 3: Module BXL652 (Sky Blue) -->
+                <article class="bento-card rounded-2xl p-6 border border-slate-200/90 dark:border-slate-800 hover:border-sky-300 dark:hover:border-sky-700 bg-gradient-to-r from-white via-sky-50/25 to-indigo-50/20 dark:from-slate-900 dark:via-sky-950/20 dark:to-slate-900 group">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div class="space-y-3 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-100/90 dark:bg-amber-950/70 text-amber-900 dark:text-amber-300 border border-amber-300/80 dark:border-amber-800 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-trophy text-amber-600 dark:text-amber-400"></i> SUSS GDALL Coursework
+                                </span>
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800">
+                                    Module BXL652
+                                </span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">SUSS BXL652 Showcase</span>
+                            </div>
+
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors leading-snug">
+                                Future-oriented Learning Design
+                            </h4>
+
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Designing intentional, future-oriented learning programmes for SUTD Year 2 and Year 3 undergraduates. Focuses on critiquing curriculum design models, establishing through lines, aligning learning needs analysis with innovative assessment strategies, and justifying design rationales to stakeholders.
+                            </p>
+
+                            <!-- Key Framework Tags -->
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Curriculum Design</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Learning Needs Analysis</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Assessment Alignment</span>
+                            </div>
+                        </div>
+
+                        <div class="shrink-0">
+                            <a href="https://melvinho.me/suss-bxl652.html" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs sm:text-sm shadow-sm shadow-sky-600/20 transition-all">
+                                <span>Explore BXL652</span>
+                                <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-0.5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- SCTP Human Capital Management Capstones Card -->
+            <div data-portfolio-group="sctp" class="portfolio-group bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+                    <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                        <i class="fa-solid fa-briefcase text-indigo-600 dark:text-indigo-400"></i>
+                        <span>SCTP Human Capital Management Capstones</span>
+                    </h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Applied capstone projects completed as part of the SkillsFuture Career Transition Programme in Human Capital Management.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Project 1 -->
+                    <article class="bento-card bg-slate-50/70 dark:bg-slate-950/50 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 flex flex-col justify-between space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">Project 1</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">SCTP HCM Capstone</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Talent Acquisition and Recruitment</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                A talent acquisition proposal to recruit software engineers trained in AI and data analytics for <strong class="text-slate-900 dark:text-white">SmartGen Solutions Pte Ltd</strong>.
+                            </p>
+                        </div>
+                        <div class="pt-2">
+                            <a href="https://melvinho.me/sctp-hcm-tar.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 transition">
+                                <span>View Project</span>
+                                <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="bento-card bg-slate-50/70 dark:bg-slate-950/50 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 hover:border-sky-300 dark:hover:border-sky-700 flex flex-col justify-between space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800">Project 2</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">SCTP HCM Capstone</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">Organisational Learning &amp; Development</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                A strategic learning and development plan for <strong class="text-slate-900 dark:text-white">GreenTech Solutions Pte Ltd</strong> customer support team.
+                            </p>
+                        </div>
+                        <div class="pt-2">
+                            <a href="https://melvinho.me/sctp-hcm-old.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 transition">
+                                <span>View Project</span>
+                                <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="bento-card bg-slate-50/70 dark:bg-slate-950/50 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 hover:border-violet-300 dark:hover:border-violet-700 flex flex-col justify-between space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-violet-100 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800">Project 3</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">SCTP HCM Capstone</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">Workplace Relationship Management</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                A strategic conflict management framework to minimise unconscious bias at workplace.
+                            </p>
+                        </div>
+                        <div class="pt-2">
+                            <a href="https://melvinho.me/sctp-hcm-wrm.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 transition">
+                                <span>View Project</span>
+                                <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 4 -->
+                    <article class="bento-card bg-slate-50/70 dark:bg-slate-950/50 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 flex flex-col justify-between space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">Project 4</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">SCTP HCM Capstone</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Compensation and Rewards</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                A Total Rewards Package proposal for <strong class="text-slate-900 dark:text-white">InnoTech Ltd</strong>, a local tech startup, for the company's Administrative Assistants.
+                            </p>
+                        </div>
+                        <div class="pt-2">
+                            <a href="https://melvinho.me/sctp-hcm-cnb.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 transition">
+                                <span>View Project</span>
+                                <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 4: EDUCATION & CERTIFICATIONS                            -->
+        <!-- ============================================================ -->
+        <section id="content-education" role="tabpanel" aria-labelledby="tab-education" class="tab-content hidden space-y-6">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                <i class="fa-solid fa-graduation-cap text-indigo-600 dark:text-indigo-400"></i>
+                <span>Academic Credentials &amp; Certifications</span>
+            </h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Formal Academic Qualifications -->
+                <div class="space-y-4">
+                    <h3 class="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest">Formal Academic Qualifications</h3>
+
+                    <div class="bento-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">SUSS (2026)</span>
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300">In Progress</span>
+                        </div>
+                        <h4 class="text-base font-bold text-slate-900 dark:text-white">Graduate Diploma in Adult Learning (GDALL)</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Singapore University of Social Sciences</p>
+                    </div>
+
+                    <div class="bento-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-1.5">
+                        <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">SUSS (2026)</span>
+                        <h4 class="text-base font-bold text-slate-900 dark:text-white">Graduate Certificate in Innovative Approaches to Adult Learning (GCIAL)</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Singapore University of Social Sciences</p>
+                    </div>
+
+                    <div class="bento-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-1.5">
+                        <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">ITE (2025)</span>
+                        <h4 class="text-base font-bold text-slate-900 dark:text-white">SCTP in Human Capital Management</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">SkillsFuture Career Transition Programme</p>
+                    </div>
+
+                    <div class="bento-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-1.5">
+                        <span class="text-xs font-bold text-sky-600 dark:text-sky-400">NTU / NIE (2004–2005)</span>
+                        <h4 class="text-base font-bold text-slate-900 dark:text-white">Postgraduate Diploma in Education (PGDE)</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Specialised in Teaching at Secondary Level (Biology &amp; Chemistry)</p>
+                    </div>
+
+                    <div class="bento-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-1.5">
+                        <span class="text-xs font-bold text-sky-600 dark:text-sky-400">NUS (2000–2004)</span>
+                        <h4 class="text-base font-bold text-slate-900 dark:text-white">Bachelor of Science (2nd Class Honours Lower)</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Cell &amp; Molecular Biology and Evolutionary Biology</p>
+                    </div>
+                </div>
+
+                <!-- Professional Credentials & Attainments -->
+                <div class="space-y-4">
+                    <h3 class="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest">Professional Credentials &amp; Attainments</h3>
+
+                    <div class="bento-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">WSQ Advanced Certificate in Learning &amp; Performance (ACLP)</h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Certified Adult Educator</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://nexus.accredify.io/verify?id=019e20a5-d644-721c-91d2-a48998c1ac24" target="_blank" rel="noopener noreferrer" class="bento-card block bg-white dark:bg-slate-900 rounded-2xl p-5 border border-sky-200/80 dark:border-sky-900/70 hover:border-sky-400 shadow-sm group">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-award"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">IHRP Workplace Learning Champion Role Badge</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Validated capability in Workplace Coaching &amp; OJT Blueprinting</p>
+                                </div>
+                            </div>
+                            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 shrink-0">
+                                Verify <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
+                            </span>
+                        </div>
+                    </a>
+
+                    <div class="bento-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">IHRP Certified Associate (IHRP-CA)</h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Institute for Human Resource Professionals</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bento-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-violet-50 dark:bg-violet-950/70 text-violet-600 dark:text-violet-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-certificate"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Certified Human Resource Administrator (CHRA®)</h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">HRSingapore</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certificates of Attainment & Competency -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+                        <h4 class="text-sm font-bold text-slate-900 dark:text-white">Certificates of Attainment &amp; Competency</h4>
+                        <div class="grid grid-cols-1 gap-2.5 text-sm text-slate-600 dark:text-slate-300">
+                            <div class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-indigo-500 mt-1 text-xs shrink-0"></i><span>Certificate of Attainment – Talent Acquisition &amp; Recruitment</span></div>
+                            <div class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-indigo-500 mt-1 text-xs shrink-0"></i><span>Certificate of Attainment – Organisational Learning &amp; Development</span></div>
+                            <div class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-indigo-500 mt-1 text-xs shrink-0"></i><span>Certificate of Attainment – Workplace Relationship Management</span></div>
+                            <div class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-indigo-500 mt-1 text-xs shrink-0"></i><span>Certificate of Attainment – Compensation &amp; Rewards</span></div>
+                            <div class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-indigo-500 mt-1 text-xs shrink-0"></i><span>Certificate of Competency – HR Automation Essentials</span></div>
+                            <div class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-indigo-500 mt-1 text-xs shrink-0"></i><span>Certificate of Competency – Fundamental Data &amp; People Analytics</span></div>
+                            <div class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-indigo-500 mt-1 text-xs shrink-0"></i><span>Communication Styles for Managers</span></div>
+                            <div class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-indigo-500 mt-1 text-xs shrink-0"></i><span>Understanding Gen-Z Learners</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 5: SKILLS MATRIX (WITH LIVE TAG HIGHLIGHTING)            -->
+        <!-- ============================================================ -->
+        <section id="content-skills" role="tabpanel" aria-labelledby="tab-skills" class="tab-content hidden space-y-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                        <i class="fa-solid fa-layer-group text-indigo-600 dark:text-indigo-400"></i>
+                        <span>Competency &amp; Skills Matrix</span>
+                    </h2>
+                    <p id="skillCountLabel" class="text-sm text-slate-500 dark:text-slate-400 mt-1">Showing all 21 core competencies across 3 domains.</p>
+                </div>
+
+                <!-- Enhanced Search Input -->
+                <div class="relative w-full sm:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-xs text-slate-400"></i>
+                    <input type="text" id="skillSearch" oninput="filterSkills()" placeholder="Filter skills (e.g., OJT, Analytics)..." class="w-full pl-9 pr-9 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition">
+                    <button id="clearSkillSearch" onclick="clearSkills()" aria-label="Clear search" class="hidden absolute right-3 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Adult Learning & Pedagogy -->
+                <div class="bento-card bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 skill-card">
+                    <h3 class="text-base font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-2">
+                        <i class="fa-solid fa-person-chalkboard"></i>
+                        <span>Adult Education &amp; Workplace Learning</span>
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 transition">Adult Learning Theories</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 transition">Curriculum Design</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 transition">Learning Needs Analysis</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 transition">Workplace Learning Delivery</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 transition">OJT Blueprint</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 transition">Blended Learning Design</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 transition">Adult Facilitation</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 transition">Workplace Coaching</span>
+                    </div>
+                </div>
+
+                <!-- Human Capital Management -->
+                <div class="bento-card bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 skill-card">
+                    <h3 class="text-base font-bold text-sky-600 dark:text-sky-400 flex items-center gap-2">
+                        <i class="fa-solid fa-users-gear"></i>
+                        <span>Human Capital Management</span>
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 transition">Talent Acquisition &amp; Recruitment</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 transition">Organisational Learning &amp; Development</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 transition">Workplace Relationship Management</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 transition">Total Rewards Strategy</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 transition">Data &amp; People Analytics</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 transition">HR Automation</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 transition">Labour Legislations</span>
+                    </div>
+                </div>
+
+                <!-- Student Development & Leadership -->
+                <div class="bento-card bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 skill-card">
+                    <h3 class="text-base font-bold text-violet-600 dark:text-violet-400 flex items-center gap-2">
+                        <i class="fa-solid fa-hands-holding-child"></i>
+                        <span>Student Development &amp; Leadership</span>
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 transition">Youth Mentoring</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 transition">Residential Life Management</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 transition">Experiential Learning</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 transition">Programme Design</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 transition">Pastoral Care</span>
+                        <span class="skill-tag px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 transition">Community Outreach</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State for Skills Filter -->
+            <div id="skillEmptyState" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-200/80 dark:border-slate-800 text-center space-y-2">
+                <i class="fa-solid fa-magnifying-glass text-slate-300 dark:text-slate-600 text-2xl"></i>
+                <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">No matching competencies found.</p>
+                <button onclick="clearSkills()" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Reset filter</button>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 6: HONOURS & LANGUAGES                                   -->
+        <!-- ============================================================ -->
+        <section id="content-honors" role="tabpanel" aria-labelledby="tab-honors" class="tab-content hidden space-y-6">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                <i class="fa-solid fa-trophy text-amber-500"></i>
+                <span>Honours, Awards &amp; Languages</span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Awards & Recognition -->
+                <div class="bento-card bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-medal text-amber-500"></i>
+                        <span>Awards &amp; Recognition</span>
+                    </h3>
+                    <div class="space-y-4 text-sm">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <div>
+                                <span class="font-bold text-slate-900 dark:text-white block">Ministry of Education Teaching Award, 2003</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400">MOE Singapore</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <div>
+                                <span class="font-bold text-slate-900 dark:text-white block">National Youth Achievement Award – Gold Award, 2004</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400">NYAA Council Singapore</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <div>
+                                <span class="font-bold text-slate-900 dark:text-white block">National Service Medal &amp; SAF Good Service Medal</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400">Singapore Armed Forces (SAF)</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <div>
+                                <span class="font-bold text-slate-900 dark:text-white block">Special Award for Best Improvement in 2007 GCE A-Level Results</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400">Catholic Junior College</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Languages -->
+                <div class="bento-card bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-language text-indigo-600 dark:text-indigo-400"></i>
+                        <span>Languages</span>
+                    </h3>
+                    <div class="space-y-5 text-sm">
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="font-semibold text-slate-900 dark:text-white">English</span>
+                                <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">Native / Bilingual</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                <div class="h-full w-full rounded-full bg-indigo-600 dark:bg-indigo-500"></div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="font-semibold text-slate-900 dark:text-white">Chinese (Mandarin)</span>
+                                <span class="text-xs font-bold text-sky-600 dark:text-sky-400">Professional Working</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                <div class="h-full w-[85%] rounded-full bg-sky-500"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- CLOSING EXECUTIVE CTA BANNER                                 -->
+        <!-- ============================================================ -->
+        <section class="bg-slate-900 dark:bg-slate-900 text-white rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="space-y-1.5 max-w-2xl">
+                <p class="text-xs font-bold uppercase tracking-widest text-indigo-400">Let's Connect</p>
+                <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Open to collaborations in Adult Learning, Workplace Coaching &amp; Student Development.</h2>
+                <p class="text-sm text-slate-400">Reach out directly via email or connect on LinkedIn to discuss programmes, facilitation, or human capital initiatives.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+                <a href="mailto:hgf.melvin@gmail.com" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition flex items-center gap-2">
+                    <i class="fa-solid fa-envelope text-xs"></i>
+                    <span>Email Melvin</span>
+                </a>
+                <a href="https://www.linkedin.com/in/melvinhgf" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-sm font-semibold border border-slate-700 transition flex items-center gap-2">
+                    <i class="fa-brands fa-linkedin text-xs"></i>
+                    <span>LinkedIn</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================================================================ -->
+    <!-- FOOTER                                                           -->
+    <!-- ================================================================ -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800 py-6 mt-8 bg-white/70 dark:bg-slate-950/70 text-center text-xs text-slate-500 dark:text-slate-400">
+        <p>© 2026 Melvin Ho | Created using Google Gemini</p>
+    </footer>
+
+    <!-- ================================================================ -->
+    <!-- TOAST NOTIFICATION (FOR COPY-TO-CLIPBOARD)                       -->
+    <!-- ================================================================ -->
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+        <div class="px-4 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600"></i>
+            <span id="toastMessage">Email copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- INTERACTIVE SCRIPT (DEEP-LINKING, DARK MODE, FILTERS, GA4)       -->
+    <!-- ================================================================ -->
+    <script>
+        const VALID_TABS = ['about', 'experience', 'projects', 'education', 'skills', 'honors'];
+        let toastTimer = null;
+
+        /**
+         * Switch active tab panel, update ARIA states, sync URL hash, and log GA4 event.
+         */
+        function switchTab(tabId, shouldScroll = false) {
+            if (!VALID_TABS.includes(tabId)) tabId = 'about';
+
+            // Hide all panels
+            document.querySelectorAll('.tab-content').forEach(panel => {
+                panel.classList.add('hidden');
+                panel.classList.remove('panel-animate');
+            });
+
+            // Reset all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.setAttribute('aria-selected', 'false');
+            });
+
+            // Show target panel with entrance animation
+            const targetPanel = document.getElementById('content-' + tabId);
+            const targetTab = document.getElementById('tab-' + tabId);
+
+            if (targetPanel) {
+                targetPanel.classList.remove('hidden');
+                // Trigger reflow for clean animation replay
+                void targetPanel.offsetWidth;
+                targetPanel.classList.add('panel-animate');
+            }
+            if (targetTab) {
+                targetTab.setAttribute('aria-selected', 'true');
+                targetTab.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+            }
+
+            // Update URL hash without jumping the page
+            try {
+                if (window.location.hash !== '#' + tabId) {
+                    history.replaceState(null, '', '#' + tabId);
+                }
+            } catch (e) {
+                // Ignore history restrictions in sandboxed previews
+            }
+
+            // Smooth scroll to nav anchor when triggered from Hero CTA
+            if (shouldScroll) {
+                const anchor = document.getElementById('nav-anchor');
+                if (anchor) {
+                    const y = anchor.getBoundingClientRect().top + window.scrollY - 80;
+                    window.scrollTo({ top: y, behavior: 'smooth' });
+                }
+            }
+
+            // Track tab navigation in Google Analytics 4
+            if (typeof gtag === 'function') {
+                gtag('event', 'tab_view', {
+                    tab_name: tabId
+                });
+            }
+        }
+
+        /**
+         * Toggle Light / Dark Theme and persist choice.
+         */
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            updateThemeIcon(isDark);
+            try {
+                localStorage.setItem('melvinho-theme', isDark ? 'dark' : 'light');
+            } catch (e) {
+                // Ignore storage restrictions
+            }
+        }
+
+        function updateThemeIcon(isDark) {
+            const icon = document.getElementById('themeIcon');
+            if (!icon) return;
+            icon.className = isDark ? 'fa-solid fa-sun text-sm text-amber-400' : 'fa-solid fa-moon text-sm';
+        }
+
+        /**
+         * Toggle Earlier & Interim Experience Drawer in Career Highlights.
+         */
+        function toggleEarlierRoles() {
+            const panel = document.getElementById('earlierRolesPanel');
+            const btn = document.getElementById('earlierRolesBtn');
+            const label = document.getElementById('earlierRolesLabel');
+            const chevron = document.getElementById('earlierRolesChevron');
+
+            const isHidden = panel.classList.toggle('hidden');
+            btn.setAttribute('aria-expanded', String(!isHidden));
+            label.textContent = isHidden ? 'Expand' : 'Collapse';
+            chevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+        }
+
+        /**
+         * Filter Portfolio Showcase between All, SUSS GDALL, and SCTP HCM.
+         */
+        function filterPortfolio(category, clickedBtn) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            if (clickedBtn) clickedBtn.classList.add('active');
+
+            document.querySelectorAll('.portfolio-group').forEach(group => {
+                const groupType = group.getAttribute('data-portfolio-group');
+                if (category === 'all' || groupType === category) {
+                    group.classList.remove('hidden');
+                } else {
+                    group.classList.add('hidden');
+                }
+            });
+        }
+
+        /**
+         * Live Skills Matrix Search with Tag Highlighting & Empty State.
+         */
+        function filterSkills() {
+            const input = document.getElementById('skillSearch');
+            const clearBtn = document.getElementById('clearSkillSearch');
+            const emptyState = document.getElementById('skillEmptyState');
+            const countLabel = document.getElementById('skillCountLabel');
+            const query = input.value.trim().toLowerCase();
+
+            clearBtn.classList.toggle('hidden', query === '');
+
+            let totalMatches = 0;
+            let visibleCards = 0;
+
+            document.querySelectorAll('.skill-card').forEach(card => {
+                const tags = card.querySelectorAll('.skill-tag');
+                let cardMatches = 0;
+
+                tags.forEach(tag => {
+                    const text = tag.textContent.toLowerCase();
+                    if (query === '') {
+                        tag.classList.remove('opacity-30', 'ring-2', 'ring-indigo-500', 'bg-indigo-50', 'dark:bg-indigo-950/70', 'text-indigo-700', 'dark:text-indigo-300');
+                        cardMatches++;
+                        totalMatches++;
+                    } else if (text.includes(query)) {
+                        tag.classList.remove('opacity-30');
+                        tag.classList.add('ring-2', 'ring-indigo-500', 'bg-indigo-50', 'dark:bg-indigo-950/70', 'text-indigo-700', 'dark:text-indigo-300');
+                        cardMatches++;
+                        totalMatches++;
+                    } else {
+                        tag.classList.remove('ring-2', 'ring-indigo-500', 'bg-indigo-50', 'dark:bg-indigo-950/70', 'text-indigo-700', 'dark:text-indigo-300');
+                        tag.classList.add('opacity-30');
+                    }
+                });
+
+                if (cardMatches > 0) {
+                    card.classList.remove('hidden');
+                    visibleCards++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            emptyState.classList.toggle('hidden', visibleCards > 0);
+            countLabel.textContent = query === ''
+                ? 'Showing all 21 core competencies across 3 domains.'
+                : `Found ${totalMatches} matching competenc${totalMatches === 1 ? 'y' : 'ies'} for "${input.value.trim()}".`;
+        }
+
+        function clearSkills() {
+            const input = document.getElementById('skillSearch');
+            input.value = '';
+            filterSkills();
+            input.focus();
+        }
+
+        /**
+         * Copy email to clipboard (iframe-safe via execCommand) and show toast.
+         */
+        function copyEmail() {
+            const email = 'hgf.melvin@gmail.com';
+            const tempInput = document.createElement('textarea');
+            tempInput.value = email;
+            tempInput.setAttribute('readonly', '');
+            tempInput.style.position = 'absolute';
+            tempInput.style.left = '-9999px';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Copied hgf.melvin@gmail.com to clipboard!');
+            } catch (e) {
+                showToast('Email: hgf.melvin@gmail.com');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-3');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2600);
+        }
+
+        /**
+         * Keyboard Left/Right Arrow Navigation for ARIA Tablist.
+         */
+        function initKeyboardTabs() {
+            const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+            tabs.forEach((tab, index) => {
+                tab.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        const nextIndex = e.key === 'ArrowRight'
+                            ? (index + 1) % tabs.length
+                            : (index - 1 + tabs.length) % tabs.length;
+                        const nextTab = tabs[nextIndex];
+                        const nextId = nextTab.id.replace('tab-', '');
+                        switchTab(nextId);
+                        nextTab.focus();
+                    }
+                });
+            });
+        }
+
+        // Initialize on Page Load
+        document.addEventListener('DOMContentLoaded', () => {
+            updateThemeIcon(document.documentElement.classList.contains('dark'));
+            initKeyboardTabs();
+
+            // Support deep-linking via URL hash (e.g., melvinho.me/#projects)
+            const initialHash = window.location.hash.replace('#', '');
+            if (VALID_TABS.includes(initialHash)) {
+                switchTab(initialHash);
+            }
+        });
+
+        // Handle browser back/forward hash navigation
+        window.addEventListener('hashchange', () => {
+            const hashTab = window.location.hash.replace('#', '');
+            if (VALID_TABS.includes(hashTab)) {
+                switchTab(hashTab);
+            }
+        });
+    </script>
+</body>
+</html>
