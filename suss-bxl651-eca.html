@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <!-- Core Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUSS BXL651 ECA Showcase | QuantumEdge Labs LNA Redesign — Melvin Ho</title>
+    <meta name="description" content="End-of-Course Assessment for SUSS BXL651 (Understanding and Analysing Learning Needs): Review and Redesign of the QuantumEdge Labs Learning Needs Analysis Questionnaire by Ho Guang Fu (Melvin Ho).">
+
+    <!-- Google tag (gtag.js) - GA4 (Intact) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZCRSBQ4CTS"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-ZCRSBQ4CTS');
+    </script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        indigo: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81'
+                        },
+                        sky: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1'
+                        },
+                        teal: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e'
+                        },
+                        violet: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            600: '#7c3aed',
+                            700: '#6d28d9'
+                        },
+                        slate: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Instrument Serif', 'Georgia', 'serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        html, body {
+            overflow-x: clip;
+            max-width: 100%;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Hide scrollbars on horizontal nav */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Bento Card Hover */
+        .bento-card {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.25s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Tab Entrance Animation */
+        @keyframes panelReveal {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .panel-animate {
+            animation: panelReveal 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .bento-card, .panel-animate {
+                transition: none !important;
+                animation: none !important;
+                transform: none !important;
+            }
+        }
+
+        /* Deep Navy Architectural Grid Band (Matches BXL652 Header/Hero Theme) */
+        .navy-grid-band {
+            background-color: #063052;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Active Top Header Nav Link */
+        .header-nav-link.active {
+            color: #063052;
+            font-weight: 700;
+        }
+        .dark .header-nav-link.active {
+            color: #38bdf8;
+            font-weight: 700;
+        }
+
+        /* Active Tab Styling */
+        .tab-btn[aria-selected="true"] {
+            background-color: #063052;
+            color: #ffffff;
+            box-shadow: 0 4px 12px -2px rgba(6, 48, 82, 0.35);
+        }
+        .dark .tab-btn[aria-selected="true"] {
+            background-color: #0ea5e9;
+            color: #020617;
+            box-shadow: 0 4px 14px -2px rgba(14, 165, 233, 0.35);
+        }
+
+        /* Active Role Sub-tab */
+        .module-btn.active {
+            background-color: #063052;
+            color: #ffffff;
+            border-color: #063052;
+        }
+        .dark .module-btn.active {
+            background-color: #f8fafc;
+            color: #0f172a;
+            border-color: #f8fafc;
+        }
+
+        /* Mathematical Fraction Styling */
+        .math-frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 0.25rem;
+            line-height: 1.15;
+        }
+        .math-frac .num {
+            border-bottom: 1.5px solid currentColor;
+            padding: 0 0.35rem 0.15rem;
+        }
+        .math-frac .den {
+            padding: 0.15rem 0.35rem 0;
+        }
+
+        /* Print Optimization */
+        @media print {
+            header, #nav-anchor, footer { display: none !important; }
+            .tab-content { display: block !important; page-break-inside: avoid; }
+        }
+    </style>
+
+    <!-- Persist Theme Without Flash -->
+    <script>
+        (function() {
+            try {
+                if (localStorage.getItem('melvinho-theme') === 'dark') {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
+</head>
+
+<body class="min-h-screen flex flex-col bg-[#fafaf9] dark:bg-slate-950 text-slate-800 dark:text-slate-200 selection:bg-[#063052] selection:text-white transition-colors duration-300 antialiased">
+
+    <!-- ================================================================ -->
+    <!-- TOP INSTITUTIONAL UTILITY BAR                                    -->
+    <!-- ================================================================ -->
+    <div class="bg-[#063052] text-white/95 text-xs w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="font-medium tracking-tight min-w-0 truncate">
+                BXL651 Understanding and Analysing Learning Needs <span class="mx-1.5 text-sky-300">•</span> Singapore University of Social Sciences
+            </div>
+            <div class="flex items-center gap-3 sm:gap-4 text-[11px] sm:text-xs text-slate-200 shrink-0">
+                <span class="inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-graduation-cap text-sky-300"></i>
+                    <span>GDALL Programme</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                    <i class="fa-regular fa-calendar text-sky-300"></i>
+                    <span>Sep 2026</span>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- STICKY WHITE NAVIGATION HEADER + CORAL-TO-SKY GRADIENT BAR       -->
+    <!-- ================================================================ -->
+    <header class="sticky top-0 z-50 w-full bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl shadow-sm">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-2 sm:gap-4">
+            <!-- Brand Block (HGF Badge + Melvin Ho) -->
+            <a href="https://melvinho.me" class="flex items-center gap-2.5 sm:gap-3 min-w-0 group">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#063052] text-white flex items-center justify-center font-extrabold text-xs sm:text-sm tracking-wide shadow-sm shrink-0 group-hover:bg-[#0a4370] transition">
+                    HGF
+                </div>
+                <div class="leading-tight min-w-0">
+                    <span class="font-bold text-sm sm:text-base text-slate-900 dark:text-white tracking-tight block truncate">Melvin Ho</span>
+                    <span class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium block truncate">IAL Singapore • SUSS</span>
+                </div>
+            </a>
+
+            <!-- Center Section Links (Desktop) -->
+            <nav aria-label="Primary Page Navigation" class="hidden lg:flex items-center gap-6 xl:gap-7 text-sm font-medium text-slate-600 dark:text-slate-300 shrink-0">
+                <button onclick="switchTab('clusters', true)" data-nav-tab="clusters" class="header-nav-link active hover:text-[#063052] dark:hover:text-sky-400 transition">Clustering</button>
+                <button onclick="switchTab('critique', true)" data-nav-tab="critique" class="header-nav-link hover:text-[#063052] dark:hover:text-sky-400 transition">Critique</button>
+                <button onclick="switchTab('validity', true)" data-nav-tab="validity" class="header-nav-link hover:text-[#063052] dark:hover:text-sky-400 transition">CVI &amp; CVR</button>
+                <button onclick="switchTab('panel', true)" data-nav-tab="panel" class="header-nav-link hover:text-[#063052] dark:hover:text-sky-400 transition">Expert Panel</button>
+                <button onclick="switchTab('redesign', true)" data-nav-tab="redesign" class="header-nav-link hover:text-[#063052] dark:hover:text-sky-400 transition">Borich LNA</button>
+                <button onclick="switchTab('references', true)" data-nav-tab="references" class="header-nav-link hover:text-[#063052] dark:hover:text-sky-400 transition">Tools &amp; Refs</button>
+            </nav>
+
+            <!-- Right Action Buttons -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <button onclick="window.print()" class="text-xs sm:text-sm font-semibold px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[#eef7fc] hover:bg-sky-100 dark:bg-sky-950/60 dark:hover:bg-sky-900/60 text-[#063052] dark:text-sky-300 border border-sky-100 dark:border-sky-900 transition flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-download text-xs"></i>
+                    <span><span class="hidden sm:inline">Download </span>ECA</span>
+                </button>
+                <a href="mailto:hgf.melvin@gmail.com" class="text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[#063052] hover:bg-[#0a4370] dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-slate-950 text-white shadow-sm transition flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
+                    <i class="fa-regular fa-envelope text-xs"></i>
+                    <span>Contact</span>
+                </a>
+            </div>
+        </div>
+        <!-- Coral-to-Sky Signature Gradient Divider Bar -->
+        <div class="h-1 w-full bg-gradient-to-r from-[#f04438] via-[#df4a62] via-55% to-[#0ea5e9]"></div>
+    </header>
+
+    <!-- ================================================================ -->
+    <!-- DEEP NAVY ARCHITECTURAL GRID HERO BAND                           -->
+    <!-- ================================================================ -->
+    <section class="navy-grid-band text-white border-b border-slate-800 w-full overflow-x-clip">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+                <!-- Main Academic Showcase Header (8 Columns) -->
+                <div class="lg:col-span-8 min-w-0 bg-white/5 backdrop-blur-md rounded-3xl p-5 sm:p-8 border border-white/10 flex flex-col justify-between gap-6">
+                    <div class="space-y-4">
+                        <!-- Metadata Badges -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-500/20 text-sky-200 border border-sky-400/30">
+                                <i class="fa-solid fa-graduation-cap mr-1"></i> Module BXL651 · ECA
+                            </span>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-slate-100 border border-white/15">
+                                IAL · SUSS (GDALL)
+                            </span>
+                            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-slate-200">
+                                July Semester 2026
+                            </span>
+                        </div>
+
+                        <!-- Title -->
+                        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
+                            Review and Redesign of the QuantumEdge Labs Learning Needs Analysis Questionnaire
+                        </h1>
+
+                        <p class="text-sm sm:text-[15px] text-slate-200/90 leading-relaxed">
+                            A psychometric and structural audit of a 50-item workplace Learning Needs Analysis (LNA) draft for a Singapore-based AI materials discovery R&amp;D firm — proposing a seven-cluster taxonomy, quantitative content-validity triangulation (I-CVI &amp; Lawshe's CVR), a stratified nine-member SME panel, and a modular dual-scale Borich LNA instrument.
+                        </p>
+                    </div>
+
+                    <!-- Author & Submission Particulars -->
+                    <div class="pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                        <div>
+                            <span class="text-sky-300/80 uppercase tracking-wider font-bold block text-[10px]">Author</span>
+                            <span class="font-semibold text-white">Ho Guang Fu (Melvin Ho) · W2610776</span>
+                        </div>
+                        <div>
+                            <span class="text-sky-300/80 uppercase tracking-wider font-bold block text-[10px]">Course Instructor</span>
+                            <span class="font-semibold text-white">Dr Kenan Kok Xiao-feng</span>
+                        </div>
+                        <div>
+                            <span class="text-sky-300/80 uppercase tracking-wider font-bold block text-[10px]">Submission Date</span>
+                            <span class="font-semibold text-white">21 September 2026</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Context Card (Drawn from BXL651_ECA.pdf Brief) (4 Columns) -->
+                <div class="lg:col-span-4 min-w-0 bg-slate-950/55 backdrop-blur-md text-white rounded-3xl p-5 sm:p-6 border border-white/15 flex flex-col justify-between gap-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-sky-300">Case Study Context</span>
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white/10 text-slate-200 border border-white/15">Singapore · ~500 Staff</span>
+                        </div>
+                        <h2 class="text-lg font-bold tracking-tight flex items-center gap-2">
+                            <i class="fa-solid fa-atom text-sky-400"></i>
+                            <span>QuantumEdge Labs (QEL)</span>
+                        </h2>
+                        <p class="text-xs text-slate-200/90 leading-relaxed">
+                            An R&amp;D enterprise specialising in <strong class="text-white">AI-driven materials discovery</strong> for sustainable manufacturing (batteries, polymers, green coatings), partnering with universities and industry to bring research prototypes to market.
+                        </p>
+                    </div>
+
+                    <!-- 6 Job Families from PDF -->
+                    <div class="space-y-2 pt-3 border-t border-white/10">
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-300">6 Core Organisational Job Families</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2 py-1 rounded-md text-[11px] bg-white/10 text-teal-200 border border-white/10">AI &amp; Computational Research</span>
+                            <span class="px-2 py-1 rounded-md text-[11px] bg-white/10 text-sky-200 border border-white/10">Materials Scientists</span>
+                            <span class="px-2 py-1 rounded-md text-[11px] bg-white/10 text-indigo-200 border border-white/10">Software &amp; Data Engineers</span>
+                            <span class="px-2 py-1 rounded-md text-[11px] bg-white/10 text-violet-200 border border-white/10">Product &amp; Process Engineers</span>
+                            <span class="px-2 py-1 rounded-md text-[11px] bg-white/10 text-amber-200 border border-white/10">Project Managers</span>
+                            <span class="px-2 py-1 rounded-md text-[11px] bg-white/10 text-rose-200 border border-white/10">Ethics &amp; Compliance</span>
+                        </div>
+                    </div>
+
+                    <!-- Consultancy Mandate -->
+                    <div class="p-3 rounded-2xl bg-white/5 border border-white/10 text-[11px] text-slate-200 leading-relaxed">
+                        <strong class="text-sky-300">Consultancy Brief:</strong> Audit a former staff's 50-item draft LNA questionnaire (9-point agree–disagree scale) and evaluate 6 additional items rated by a hastily assembled 5-person panel.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 KPI Highlight Tiles -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bento-card bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/15 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-teal-400/20 text-teal-200 border border-teal-400/30 flex items-center justify-center font-extrabold text-base shrink-0">7</div>
+                    <div class="min-w-0">
+                        <p class="text-sm font-bold text-white">LNA Clusters</p>
+                        <p class="text-xs text-slate-300">50 draft items structured</p>
+                    </div>
+                </div>
+
+                <div class="bento-card bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/15 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-rose-400/20 text-rose-200 border border-rose-400/30 flex items-center justify-center font-extrabold text-base shrink-0">6</div>
+                    <div class="min-w-0">
+                        <p class="text-sm font-bold text-white">Item Defect Cases</p>
+                        <p class="text-xs text-slate-300">Refined, split, or deleted</p>
+                    </div>
+                </div>
+
+                <div class="bento-card bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/15 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-indigo-400/20 text-indigo-200 border border-indigo-400/30 flex items-center justify-center font-extrabold text-sm shrink-0">0.63</div>
+                    <div class="min-w-0">
+                        <p class="text-sm font-bold text-white">S-CVI / Ave Score</p>
+                        <p class="text-xs text-slate-300">Below 0.90 benchmark</p>
+                    </div>
+                </div>
+
+                <div class="bento-card bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/15 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-sky-400/20 text-sky-200 border border-sky-400/30 flex items-center justify-center font-extrabold text-sm shrink-0">5→9</div>
+                    <div class="min-w-0">
+                        <p class="text-sm font-bold text-white">SME Panel Redesign</p>
+                        <p class="text-xs text-slate-300">Dual-scale Borich model</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- MAIN CONTENT                                                     -->
+    <!-- ================================================================ -->
+    <main class="flex-grow max-w-7xl w-full min-w-0 mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        <!-- ============================================================ -->
+        <!-- STICKY SEGMENTED PILL NAVIGATION                             -->
+        <!-- ============================================================ -->
+        <div id="nav-anchor" class="sticky top-[80px] z-40">
+            <nav role="tablist" aria-label="Assessment Sections" class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl p-1.5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center gap-1 overflow-x-auto no-scrollbar">
+                <button role="tab" aria-selected="true" aria-controls="panel-clusters" id="tab-clusters" onclick="switchTab('clusters')" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all whitespace-nowrap flex items-center gap-2 shrink-0">
+                    <i class="fa-solid fa-diagram-project text-xs"></i>
+                    <span>1. Clustering</span>
+                </button>
+                <button role="tab" aria-selected="false" aria-controls="panel-critique" id="tab-critique" onclick="switchTab('critique')" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all whitespace-nowrap flex items-center gap-2 shrink-0">
+                    <i class="fa-solid fa-magnifying-glass-chart text-xs"></i>
+                    <span>2. Item &amp; Scale Critique</span>
+                </button>
+                <button role="tab" aria-selected="false" aria-controls="panel-validity" id="tab-validity" onclick="switchTab('validity')" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all whitespace-nowrap flex items-center gap-2 shrink-0">
+                    <i class="fa-solid fa-calculator text-xs"></i>
+                    <span>3. CVI &amp; CVR Analysis</span>
+                </button>
+                <button role="tab" aria-selected="false" aria-controls="panel-panel" id="tab-panel" onclick="switchTab('panel')" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all whitespace-nowrap flex items-center gap-2 shrink-0">
+                    <i class="fa-solid fa-users-viewfinder text-xs"></i>
+                    <span>4. Expert Panel</span>
+                </button>
+                <button role="tab" aria-selected="false" aria-controls="panel-redesign" id="tab-redesign" onclick="switchTab('redesign')" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all whitespace-nowrap flex items-center gap-2 shrink-0">
+                    <i class="fa-solid fa-sliders text-xs"></i>
+                    <span>5. Redesigned LNA &amp; Borich</span>
+                </button>
+                <button role="tab" aria-selected="false" aria-controls="panel-references" id="tab-references" onclick="switchTab('references')" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all whitespace-nowrap flex items-center gap-2 shrink-0">
+                    <i class="fa-solid fa-book-open text-xs"></i>
+                    <span>6. Conclusion &amp; Refs</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB 1: INTRODUCTION & CLUSTERING ITEMS FOR LNA DESIGN        -->
+        <!-- ============================================================ -->
+        <section id="panel-clusters" role="tabpanel" aria-labelledby="tab-clusters" class="tab-content panel-animate space-y-6">
+
+            <!-- Introduction Card -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                    <i class="fa-solid fa-compass text-[#063052] dark:text-sky-400"></i>
+                    <span>Introduction</span>
+                </h2>
+                <p class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+                    QuantumEdge Labs (QEL) is a Singapore-based research and development organisation with about 500 employees working across AI and computational research, materials science, software and data engineering, product and process engineering, project management, and ethics and compliance functions. In that setting, a Learning Needs Analysis (LNA) instrument should do more than gather general perceptions; it should identify development gaps in a way that is psychometrically coherent, operationally relevant, and sufficiently sensitive to the very different competency demands across job families (Goldstein &amp; Ford, 2002; Witkin &amp; Altschuld, 1995).
+                </p>
+                <p class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+                    The draft questionnaire supplied for review contains 50 items answered on a 9-point agree–disagree scale and was designed to inform training needs within QEL. However, the questionnaire mixes several different kinds of statements, including self-assessed capability, perceived training need, developmental interest, and organisational support, which raises immediate concerns about construct clarity and interpretability (DeVellis &amp; Thorpe, 2021; Witkin &amp; Altschuld, 1995).
+                </p>
+            </div>
+
+            <!-- Visual Item Distribution Bar Chart -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Table 1: Proposed Seven-Cluster LNA Architecture</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                            Grouping all 50 draft items by underlying competency domain rather than original questionnaire order (McGehee &amp; Thayer, 1961; Goldstein &amp; Ford, 2002).
+                        </p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-50 dark:bg-sky-950/70 text-[#063052] dark:text-sky-300 border border-sky-200 dark:border-sky-800">
+                        Total: 50 Items
+                    </span>
+                </div>
+
+                <!-- Distribution Visual Bars -->
+                <div class="space-y-3 pt-1">
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs font-semibold gap-2">
+                            <span class="text-slate-700 dark:text-slate-200">1. Communication &amp; Interpersonal Effectiveness</span>
+                            <span class="text-indigo-600 dark:text-indigo-400 shrink-0">14 items (28%)</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                            <div class="h-full bg-indigo-500 rounded-full" style="width: 28%"></div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs font-semibold gap-2">
+                            <span class="text-slate-700 dark:text-slate-200">2. Problem-Solving, Critical Thinking &amp; Decision-Making</span>
+                            <span class="text-sky-600 dark:text-sky-400 shrink-0">9 items (18%)</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                            <div class="h-full bg-sky-500 rounded-full" style="width: 18%"></div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs font-semibold gap-2">
+                            <span class="text-slate-700 dark:text-slate-200">3. Project &amp; Task Management</span>
+                            <span class="text-teal-600 dark:text-teal-400 shrink-0">9 items (18%)</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                            <div class="h-full bg-teal-500 rounded-full" style="width: 18%"></div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs font-semibold gap-2">
+                            <span class="text-slate-700 dark:text-slate-200">4. Technical, Digital &amp; Data Competency</span>
+                            <span class="text-violet-600 dark:text-violet-400 shrink-0">6 items (12%)</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                            <div class="h-full bg-violet-500 rounded-full" style="width: 12%"></div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs font-semibold gap-2">
+                            <span class="text-slate-700 dark:text-slate-200">6. Teamwork, Collaboration, Leadership &amp; Culture</span>
+                            <span class="text-amber-600 dark:text-amber-400 shrink-0">6 items (12%)</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                            <div class="h-full bg-amber-500 rounded-full" style="width: 12%"></div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs font-semibold gap-2">
+                            <span class="text-slate-700 dark:text-slate-200">5. Professional Knowledge, Governance &amp; Compliance</span>
+                            <span class="text-rose-600 dark:text-rose-400 shrink-0">3 items (6%)</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                            <div class="h-full bg-rose-500 rounded-full" style="width: 6%"></div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs font-semibold gap-2">
+                            <span class="text-slate-700 dark:text-slate-200">7. Organisational Support &amp; Adaptability / Resilience</span>
+                            <span class="text-slate-600 dark:text-slate-400 shrink-0">3 items (6%)</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                            <div class="h-full bg-slate-500 rounded-full" style="width: 6%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7 Cluster Detail Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Cluster 1 -->
+                <article class="bento-card bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">Cluster 1 · 14 Items</span>
+                        <i class="fa-solid fa-comments text-indigo-500"></i>
+                    </div>
+                    <h4 class="text-base font-bold text-slate-900 dark:text-white">Communication and Interpersonal Effectiveness</h4>
+                    <div class="flex flex-wrap gap-1">
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">2</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">4</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">6</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">11</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">13</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">14</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">25</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">27</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">29</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">38</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">42</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">46</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">47</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">48</span>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Captures persuasive, succinct, written, stakeholder-facing, relational, and feedback-oriented communication. Highly relevant in QEL because technical specialists must routinely translate complex research concepts to colleagues, project teams, external partners, and decision-makers.
+                    </p>
+                </article>
+
+                <!-- Cluster 2 -->
+                <article class="bento-card bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800">Cluster 2 · 9 Items</span>
+                        <i class="fa-solid fa-lightbulb text-sky-500"></i>
+                    </div>
+                    <h4 class="text-base font-bold text-slate-900 dark:text-white">Problem-Solving, Critical Thinking &amp; Decision-Making</h4>
+                    <div class="flex flex-wrap gap-1">
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">7</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">16</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">17</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">20</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">21</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">34</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">36</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">37</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">45</span>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Concerns foresight, analytical reasoning, innovation, judgement under pressure, and evaluating alternatives — a central domain for an R&amp;D company where uncertainty, iteration, and complex technical trade-offs are everyday features of work.
+                    </p>
+                </article>
+
+                <!-- Cluster 3 -->
+                <article class="bento-card bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800">Cluster 3 · 9 Items</span>
+                        <i class="fa-solid fa-list-check text-teal-500"></i>
+                    </div>
+                    <h4 class="text-base font-bold text-slate-900 dark:text-white">Project and Task Management</h4>
+                    <div class="flex flex-wrap gap-1">
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">9</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">10</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">18</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">30</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">33</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">39</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">40</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">44</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">49</span>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Centres on execution: prioritising tasks, planning action steps and timelines, coordinating project phases, and directing resources towards defined goals — strongly aligned to QEL’s need to move research outputs towards prototypes and scalable manufacturing applications.
+                    </p>
+                </article>
+
+                <!-- Cluster 4 -->
+                <article class="bento-card bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-violet-50 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800">Cluster 4 · 6 Items</span>
+                        <i class="fa-solid fa-microchip text-violet-500"></i>
+                    </div>
+                    <h4 class="text-base font-bold text-slate-900 dark:text-white">Technical, Digital and Data Competency</h4>
+                    <div class="flex flex-wrap gap-1">
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">3</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">5</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">12</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">22</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">35</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">41</span>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Assesses technical awareness, technological fluency, data analysis, and professional updating in role-relevant expertise. Indispensable in QEL’s context, although the present questionnaire under-samples this domain relative to its strategic importance.
+                    </p>
+                </article>
+
+                <!-- Cluster 5 -->
+                <article class="bento-card bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">Cluster 5 · 3 Items</span>
+                        <i class="fa-solid fa-shield-halved text-rose-500"></i>
+                    </div>
+                    <h4 class="text-base font-bold text-slate-900 dark:text-white">Professional Knowledge, Governance &amp; Compliance</h4>
+                    <div class="flex flex-wrap gap-1">
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">1</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">28</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">43</span>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Brings together role confidence, health and safety awareness, and industry-specific regulatory compliance. Kept distinct because in a research-intensive and ethically sensitive organisation, safe practice and regulatory accountability are tied to day-to-day performance and credibility.
+                    </p>
+                </article>
+
+                <!-- Cluster 6 -->
+                <article class="bento-card bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">Cluster 6 · 6 Items</span>
+                        <i class="fa-solid fa-people-group text-amber-500"></i>
+                    </div>
+                    <h4 class="text-base font-bold text-slate-900 dark:text-white">Teamwork, Collaboration, Leadership &amp; Culture</h4>
+                    <div class="flex flex-wrap gap-1">
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">15</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">19</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">23</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">26</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">31</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">32</span>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Covers collaborative work, alliance-building, leadership aspiration, diversity and inclusion, peer support, and sustainable team contribution within QEL’s cross-functional organisational system.
+                    </p>
+                </article>
+
+                <!-- Cluster 7 (Full Width) -->
+                <article class="md:col-span-2 bento-card bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Cluster 7 · 3 Items (Contextual Flag)</span>
+                        <i class="fa-solid fa-life-ring text-slate-500"></i>
+                    </div>
+                    <h4 class="text-base font-bold text-slate-900 dark:text-white">Organisational Support and Adaptability / Resilience</h4>
+                    <div class="flex flex-wrap gap-1">
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">8</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">24</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">50</span>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Reflects perceived training support, adaptability to workplace change, and resilience-related learning orientation. Must be treated cautiously because these items are not direct skill measures but indicators of support or developmental readiness.
+                    </p>
+                    <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/60 text-xs sm:text-sm text-amber-950 dark:text-amber-200 leading-relaxed">
+                        <strong>Analytical Limitation:</strong> Several clusters remain internally mixed because the draft was not written from a clean construct blueprint (DeVellis &amp; Thorpe, 2021). Thinly sampled domains (such as 3-item clusters) cannot support reliable subscale interpretation and should be expanded or treated as diagnostic flags (DeVellis, 2016).
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 2: ITEM REFINEMENT & RATING SCALE CRITIQUE (PARTS b & c) -->
+        <!-- ============================================================ -->
+        <section id="panel-critique" role="tabpanel" aria-labelledby="tab-critique" class="tab-content hidden space-y-6">
+
+            <!-- Part (b): Six Cases -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                        <i class="fa-solid fa-wrench text-rose-500"></i>
+                        <span>Six Cases Requiring Refinement, Removal or Combination</span>
+                    </h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                        Psychometric defects in the 50-item draft that reduce content validity, increase respondent burden, and distort analysis (DeVellis &amp; Thorpe, 2021; Kline, 2015).
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Case 1 -->
+                    <div class="bento-card rounded-2xl p-5 bg-slate-50/70 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300">Case 1 · Exact Duplicate</span>
+                            <span class="text-xs font-mono font-bold text-slate-500">Items 24 &amp; 50</span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Both state verbatim that additional training would improve the respondent’s ability to adapt to workplace change. Retaining both adds no information and artificially over-represents adaptability.
+                        </p>
+                        <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-200">
+                            <strong class="text-rose-600 dark:text-rose-400">Action:</strong> Delete Item 50; retain Item 24 provisionally subject to the wider redesign of training-need items.
+                        </div>
+                    </div>
+
+                    <!-- Case 2 -->
+                    <div class="bento-card rounded-2xl p-5 bg-slate-50/70 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300">Case 2 · Conceptual Redundancy</span>
+                            <span class="text-xs font-mono font-bold text-slate-500">Items 2 &amp; 13</span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Item 2 ("convey ideas persuasively") and Item 13 ("persuade when communicating") assess identical persuasive communication capability with only minor wording differences.
+                        </p>
+                        <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-200">
+                            <strong class="text-teal-600 dark:text-teal-400">Combine Into:</strong> <em>“I am able to communicate persuasively to gain buy-in from cross-functional stakeholders.”</em>
+                        </div>
+                    </div>
+
+                    <!-- Case 3 -->
+                    <div class="bento-card rounded-2xl p-5 bg-slate-50/70 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300">Case 3 · Heavy Overlap</span>
+                            <span class="text-xs font-mono font-bold text-slate-500">Items 9 &amp; 33</span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Item 9 concerns prioritising projects, whereas Item 33 concerns prioritising new tasks — both measure deciding what to address first under competing demands.
+                        </p>
+                        <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-200">
+                            <strong class="text-teal-600 dark:text-teal-400">Merge Into:</strong> <em>“I am able to prioritise tasks and projects according to importance and urgency.”</em>
+                        </div>
+                    </div>
+
+                    <!-- Case 4 -->
+                    <div class="bento-card rounded-2xl p-5 bg-slate-50/70 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300">Case 4 · Double-Barrelled</span>
+                            <span class="text-xs font-mono font-bold text-slate-500">Item 14</span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Combines verbal and written communication in one statement. Employees may excel in technical writing yet struggle in oral presentations, or vice versa.
+                        </p>
+                        <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-200 space-y-1">
+                            <div><strong class="text-teal-600 dark:text-teal-400">Split 14a:</strong> <em>“I am able to present ideas clearly in verbal briefings and presentations.”</em></div>
+                            <div><strong class="text-teal-600 dark:text-teal-400">Split 14b:</strong> <em>“I am able to communicate ideas clearly in written reports and documentation.”</em></div>
+                        </div>
+                    </div>
+
+                    <!-- Case 5 -->
+                    <div class="bento-card rounded-2xl p-5 bg-slate-50/70 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-violet-100 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300">Case 5 · Construct Mismatch</span>
+                            <span class="text-xs font-mono font-bold text-slate-500">Item 8</span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Measures perceived organisational provision and training support rather than individual competence or learning need. Cannot be analysed inside a person-level competency scale.
+                        </p>
+                        <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-200">
+                            <strong class="text-teal-600 dark:text-teal-400">Action:</strong> Isolate into a standalone Organisational Support section to separate skill deficits from inadequate organisational resources.
+                        </div>
+                    </div>
+
+                    <!-- Case 6 -->
+                    <div class="bento-card rounded-2xl p-5 bg-slate-50/70 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300">Case 6 · Overly Broad</span>
+                            <span class="text-xs font-mono font-bold text-slate-500">Item 5</span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            “Technology and digital tools” spans laboratory instrumentation, data-analysis software, simulation platforms, and routine collaboration tools across QEL’s diverse roles.
+                        </p>
+                        <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-200">
+                            <strong class="text-teal-600 dark:text-teal-400">Refine To:</strong> <em>“I have the skills to use the digital tools and data platforms required for my role”</em> (or split lab tech vs. digital/data systems).
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Part (c): Critique of Distribution & 9-Point Likert Scale -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Cluster Distribution & Construct Contamination -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-scale-unbalanced text-amber-500"></i>
+                        <span>Cluster Imbalance &amp; Construct Mixing</span>
+                    </h3>
+                    <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <p>
+                            <strong class="text-slate-900 dark:text-white">Strategic Misalignment:</strong> Communication-related content (14 items) is heavily overrepresented, while technical, data, governance, and compliance domains are underrepresented relative to QEL’s identity as an AI-driven R&amp;D enterprise. This risks diagnosing soft-skill perceptions in detail while missing consequential gaps in research quality, productisation, and compliant practice (Goldstein &amp; Ford, 2002).
+                        </p>
+                        <p>
+                            <strong class="text-slate-900 dark:text-white">Construct Contamination:</strong> The draft mixes four distinct judgements under one scale — present competence, felt training need, developmental interest, and organisational support. Respondents can be high on one and low on another, weakening interpretability (Witkin &amp; Altschuld, 1995).
+                        </p>
+                        <p>
+                            <strong class="text-slate-900 dark:text-white">No True Gap Measurement:</strong> Inconsistent grammatical stems cause items to cluster statistically by wording pattern rather than substantive competency domain, failing classical needs-assessment logic of measuring current vs. desired capability (McGehee &amp; Thayer, 1961; DeVellis &amp; Thorpe, 2021).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 9-Point Scale Critique -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-indigo-500"></i>
+                        <span>Critique of the 9-Point Agree–Disagree Scale</span>
+                    </h3>
+                    <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <p>
+                            <strong class="text-slate-900 dark:text-white">Cognitive Burden vs. Apparent Precision:</strong> Rating-scale research favours 5- or 7-point scales for balancing discrimination and respondent burden; 9-point scales add apparent precision rather than meaningful information for busy employees (Cox, 1980; Preston &amp; Colman, 2000; Krosnick &amp; Presser, 2010).
+                        </p>
+                        <p>
+                            <strong class="text-slate-900 dark:text-white">Cultural Response Styles (Asian Workforce):</strong> Moderate responding and central tendency bias are well-documented in East Asian organisational settings, compressing variance across nine categories (Harzing, 2006; Chen et al., 1995).
+                        </p>
+                        <p>
+                            <strong class="text-slate-900 dark:text-white">Acquiescence Bias &amp; Construct Fit:</strong> Agree–disagree formats invite acquiescence bias and are less informative than construct-specific scales (TASO, 2026; CASRAI, 2026). Replacing it with a <strong class="text-[#063052] dark:text-sky-400">Dual-Scale Borich Model</strong> (Current Proficiency + Role Importance) enables defensible gap analysis for training allocation (Borich, 1980).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 3: CONTENT VALIDITY ANALYSIS (I-CVI, S-CVI & LAWSHE CVR) -->
+        <!-- ============================================================ -->
+        <section id="panel-validity" role="tabpanel" aria-labelledby="tab-validity" class="tab-content hidden space-y-6">
+
+            <!-- Psychometric Formulas Bento (Appendix A) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Item-Level CVI (I-CVI)</span>
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 text-center font-serif text-lg text-slate-900 dark:text-white">
+                        I-CVI = <span class="math-frac"><span class="num">n<sub>favourable</sub></span><span class="den">N</span></span>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Proportion of panellists rating 3 or 4 (N = 5). Lynn (1986) requires <strong>I-CVI = 1.00</strong> (100% agreement) at α = 0.05 for panels of ≤5 experts.
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Scale-Level CVI (S-CVI)</span>
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 text-center space-y-1 font-serif text-base text-slate-900 dark:text-white">
+                        <div>S-CVI/UA = 2/6 = <strong>0.333</strong> (33.3%)</div>
+                        <div>S-CVI/Ave = 3.80/6 = <strong>0.633</strong> (63.3%)</div>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Falls well below Polit &amp; Beck's (2006) benchmark of <strong>S-CVI/Ave ≥ 0.90</strong>, confirming the set cannot be adopted without filtering and revision.
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Lawshe's CVR (1975)</span>
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 text-center font-serif text-lg text-slate-900 dark:text-white">
+                        CVR = <span class="math-frac"><span class="num">n<sub>e</sub> − N/2</span><span class="den">N/2</span></span>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Measures expert consensus beyond chance. At N = 5 (α = 0.05), critical minimum threshold is <strong>CVR = 0.99</strong>, converging with I-CVI results.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Combined Table 2 & Table 3 -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900 dark:text-white">Tables 2 &amp; 3: Content Validity Triangulation (6 Additional Items)</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                        Relevance Scale: 1 = Not relevant · 2 = A little relevant · 3 = Quite relevant (Favourable) · 4 = Relevant (Favourable)
+                    </p>
+                </div>
+
+                <div class="overflow-x-auto w-full rounded-2xl border border-slate-200 dark:border-slate-800">
+                    <table class="w-full min-w-[680px] text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">
+                                <th class="py-3.5 px-4 font-bold">Proposed Additional Item</th>
+                                <th class="py-3.5 px-2 text-center font-bold">A</th>
+                                <th class="py-3.5 px-2 text-center font-bold">B</th>
+                                <th class="py-3.5 px-2 text-center font-bold">C</th>
+                                <th class="py-3.5 px-2 text-center font-bold">D</th>
+                                <th class="py-3.5 px-2 text-center font-bold">E</th>
+                                <th class="py-3.5 px-3 text-center font-bold">Fav (n)</th>
+                                <th class="py-3.5 px-3 text-center font-bold">I-CVI</th>
+                                <th class="py-3.5 px-3 text-center font-bold">CVR</th>
+                                <th class="py-3.5 px-4 font-bold">Integrated Decision</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200/80 dark:divide-slate-800">
+                            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+                                <td class="py-3.5 px-4 font-medium text-slate-900 dark:text-white">1. I effectively use web-based to-do lists to manage my tasks.</td>
+                                <td class="py-3.5 px-2 text-center">3</td>
+                                <td class="py-3.5 px-2 text-center">3</td>
+                                <td class="py-3.5 px-2 text-center">4</td>
+                                <td class="py-3.5 px-2 text-center">4</td>
+                                <td class="py-3.5 px-2 text-center">4</td>
+                                <td class="py-3.5 px-3 text-center font-bold">5/5</td>
+                                <td class="py-3.5 px-3 text-center font-bold text-teal-600 dark:text-teal-400">1.00</td>
+                                <td class="py-3.5 px-3 text-center font-bold text-teal-600 dark:text-teal-400">+1.00</td>
+                                <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-md text-xs font-bold bg-teal-50 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 whitespace-nowrap">Retain &amp; broaden wording</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+                                <td class="py-3.5 px-4 font-medium text-slate-900 dark:text-white">2. I handle interruptions well while staying focused on my priorities.</td>
+                                <td class="py-3.5 px-2 text-center">4</td>
+                                <td class="py-3.5 px-2 text-center">4</td>
+                                <td class="py-3.5 px-2 text-center">3</td>
+                                <td class="py-3.5 px-2 text-center">3</td>
+                                <td class="py-3.5 px-2 text-center">3</td>
+                                <td class="py-3.5 px-3 text-center font-bold">5/5</td>
+                                <td class="py-3.5 px-3 text-center font-bold text-teal-600 dark:text-teal-400">1.00</td>
+                                <td class="py-3.5 px-3 text-center font-bold text-teal-600 dark:text-teal-400">+1.00</td>
+                                <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-md text-xs font-bold bg-teal-50 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 whitespace-nowrap">Retain; merge w/ Item 10</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+                                <td class="py-3.5 px-4 font-medium text-slate-900 dark:text-white">3. I am familiar with the appropriate procedures for addressing workplace issues.</td>
+                                <td class="py-3.5 px-2 text-center text-rose-500">1</td>
+                                <td class="py-3.5 px-2 text-center">3</td>
+                                <td class="py-3.5 px-2 text-center text-rose-500">1</td>
+                                <td class="py-3.5 px-2 text-center text-rose-500">2</td>
+                                <td class="py-3.5 px-2 text-center text-rose-500">2</td>
+                                <td class="py-3.5 px-3 text-center font-bold">1/5</td>
+                                <td class="py-3.5 px-3 text-center font-bold text-rose-600 dark:text-rose-400">0.20</td>
+                                <td class="py-3.5 px-3 text-center font-bold text-rose-600 dark:text-rose-400">−0.60</td>
+                                <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-md text-xs font-bold bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 whitespace-nowrap">Reject / Compliance track</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+                                <td class="py-3.5 px-4 font-medium text-slate-900 dark:text-white">4. I set realistic milestones to ensure steady progress on my projects.</td>
+                                <td class="py-3.5 px-2 text-center">3</td>
+                                <td class="py-3.5 px-2 text-center">4</td>
+                                <td class="py-3.5 px-2 text-center">3</td>
+                                <td class="py-3.5 px-2 text-center">4</td>
+                                <td class="py-3.5 px-2 text-center text-amber-600">2</td>
+                                <td class="py-3.5 px-3 text-center font-bold">4/5</td>
+                                <td class="py-3.5 px-3 text-center font-bold text-amber-600 dark:text-amber-400">0.80</td>
+                                <td class="py-3.5 px-3 text-center font-bold text-amber-600 dark:text-amber-400">+0.60</td>
+                                <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-md text-xs font-bold bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 whitespace-nowrap">Revise &amp; PM track</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+                                <td class="py-3.5 px-4 font-medium text-slate-900 dark:text-white">5. I complete tasks within the allocated budget.</td>
+                                <td class="py-3.5 px-2 text-center text-rose-500">2</td>
+                                <td class="py-3.5 px-2 text-center text-rose-500">2</td>
+                                <td class="py-3.5 px-2 text-center text-rose-500">1</td>
+                                <td class="py-3.5 px-2 text-center text-rose-500">2</td>
+                                <td class="py-3.5 px-2 text-center text-rose-500">1</td>
+                                <td class="py-3.5 px-3 text-center font-bold">0/5</td>
+                                <td class="py-3.5 px-3 text-center font-bold text-rose-600 dark:text-rose-400">0.00</td>
+                                <td class="py-3.5 px-3 text-center font-bold text-rose-600 dark:text-rose-400">−1.00</td>
+                                <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-md text-xs font-bold bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 whitespace-nowrap">Reject from common core</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+                                <td class="py-3.5 px-4 font-medium text-slate-900 dark:text-white">6. I use breaks strategically to maintain my productivity.</td>
+                                <td class="py-3.5 px-2 text-center">4</td>
+                                <td class="py-3.5 px-2 text-center text-amber-600">2</td>
+                                <td class="py-3.5 px-2 text-center">4</td>
+                                <td class="py-3.5 px-2 text-center">3</td>
+                                <td class="py-3.5 px-2 text-center">3</td>
+                                <td class="py-3.5 px-3 text-center font-bold">4/5</td>
+                                <td class="py-3.5 px-3 text-center font-bold text-amber-600 dark:text-amber-400">0.80</td>
+                                <td class="py-3.5 px-3 text-center font-bold text-amber-600 dark:text-amber-400">+0.60</td>
+                                <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-md text-xs font-bold bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 whitespace-nowrap">Revise (Wellbeing domain)</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Integrated Interpretation & Next Validation Steps -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-2">
+                        <h4 class="text-sm font-bold text-slate-900 dark:text-white">Qualitative Synthesis Beyond Mechanical Cut-offs</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Quantitative indices must be interpreted alongside LNA scope: weak items may be <em>role-specific</em> rather than poorly written. Thus, Item 1 is broadened to enterprise digital productivity systems; Item 2 merges with Item 10; Items 3, 4, and 5 are routed to specialised role tracks (Compliance &amp; Project Leadership); and Item 6 is reframed explicitly under workplace wellbeing and energy management.
+                        </p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-2">
+                        <h4 class="text-sm font-bold text-slate-900 dark:text-white">Post-Content-Validity Piloting Plan</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Once revised, QEL should pilot the instrument with a larger, representative staff sample. <strong>Exploratory Factor Analysis (EFA)</strong> and <strong>Confirmatory Factor Analysis (CFA)</strong> will verify latent dimensionality, while reliability coefficients and subgroup comparisons will confirm measurement invariance across QEL’s job families (Ho &amp; Lim, 2021).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 4: EXPERT PANEL EVALUATION & REDESIGN (PART d-ii)        -->
+        <!-- ============================================================ -->
+        <section id="panel-panel" role="tabpanel" aria-labelledby="tab-panel" class="tab-content hidden space-y-6">
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Critique of Current 5-Person Panel -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-7 border border-rose-200/80 dark:border-rose-900/60 shadow-sm space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-triangle-exclamation text-rose-500"></i>
+                            <span>Current 5-Person Panel Critique</span>
+                        </h2>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300">N = 5 · Mean Age 52.8</span>
+                    </div>
+
+                    <!-- Panel Demographics Pill List -->
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-center text-[11px]">
+                        <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
+                            <div class="font-bold text-slate-900 dark:text-white">A</div>
+                            <div class="text-slate-500">F · 55y</div>
+                            <div class="text-rose-600 dark:text-rose-400 font-semibold">32 yrs</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
+                            <div class="font-bold text-slate-900 dark:text-white">B</div>
+                            <div class="text-slate-500">F · 44y</div>
+                            <div class="text-rose-600 dark:text-rose-400 font-semibold">21 yrs</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
+                            <div class="font-bold text-slate-900 dark:text-white">C</div>
+                            <div class="text-slate-500">F · 48y</div>
+                            <div class="text-sky-600 dark:text-sky-400 font-semibold">2 yrs</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
+                            <div class="font-bold text-slate-900 dark:text-white">D</div>
+                            <div class="text-slate-500">F · 67y</div>
+                            <div class="text-sky-600 dark:text-sky-400 font-semibold">4 yrs</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
+                            <div class="font-bold text-slate-900 dark:text-white">E</div>
+                            <div class="text-slate-500">M · 50y</div>
+                            <div class="text-sky-600 dark:text-sky-400 font-semibold">5 yrs</div>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-xmark text-rose-500 mt-1 text-xs shrink-0"></i>
+                            <span><strong class="text-slate-900 dark:text-white">Absence of Functional SMEs:</strong> No documented representation from AI researchers, materials scientists, data engineers, or ethics specialists — violating Lynn's (1986) domain expertise principle.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-xmark text-rose-500 mt-1 text-xs shrink-0"></i>
+                            <span><strong class="text-slate-900 dark:text-white">Age &amp; Career-Stage Bias:</strong> Ages 44–67 (mean 52.8 yrs), completely excluding early- and mid-career researchers (&lt;35 yrs) who use different digital productivity workflows.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-xmark text-rose-500 mt-1 text-xs shrink-0"></i>
+                            <span><strong class="text-slate-900 dark:text-white">Tenure Polarisation:</strong> Split between legacy staff (21–32 yrs) who predated AI-driven workflows and newer hires (2–5 yrs).</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-xmark text-rose-500 mt-1 text-xs shrink-0"></i>
+                            <span><strong class="text-slate-900 dark:text-white">Gender Imbalance:</strong> 80% female (4F, 1M), risking construct-irrelevant demographic variance in a high-tech R&amp;D setting.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Proposed 9-Member Panel (Table 4) -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-7 border border-teal-200/80 dark:border-teal-900/60 shadow-sm space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-users-gear text-teal-600 dark:text-teal-400"></i>
+                            <span>Table 4: Re-Structured Expert Panel</span>
+                        </h2>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-teal-50 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300">N = 9 · I-CVI ≥ 0.78</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="p-4 rounded-2xl bg-teal-50/50 dark:bg-teal-950/30 border border-teal-200/70 dark:border-teal-800/60 space-y-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-sm font-bold text-slate-900 dark:text-white">Technical &amp; Functional SMEs</span>
+                                <span class="text-xs font-bold text-teal-700 dark:text-teal-300 shrink-0">6 Members</span>
+                            </div>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">AI &amp; computational research lead; senior materials scientist; data &amp; software engineering lead; product &amp; process engineer; senior project manager; ethics &amp; compliance specialist.</p>
+                            <p class="text-[11px] font-semibold text-teal-700 dark:text-teal-400 pt-1">Validity Contribution: Strengthens role-specific Content &amp; Face Validity (Goldstein &amp; Ford, 2002).</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-800/60 space-y-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-sm font-bold text-slate-900 dark:text-white">Strategic HR &amp; L&amp;D Specialists</span>
+                                <span class="text-xs font-bold text-indigo-700 dark:text-indigo-300 shrink-0">2 Members</span>
+                            </div>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">Head of organisational learning/L&amp;D (or psychometric/survey specialist) and senior HR business partner.</p>
+                            <p class="text-[11px] font-semibold text-indigo-700 dark:text-indigo-400 pt-1">Validity Contribution: Aligns instrument with workforce capability planning &amp; strategic priorities.</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-sky-50/50 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-800/60 space-y-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-sm font-bold text-slate-900 dark:text-white">Stratified Demographic Representative</span>
+                                <span class="text-xs font-bold text-sky-700 dark:text-sky-300 shrink-0">1 Member</span>
+                            </div>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">Mid- or junior-level researcher representative.</p>
+                            <p class="text-[11px] font-semibold text-sky-700 dark:text-sky-400 pt-1">Validity Contribution: Reduces age/tenure bias and improves Construct Validity across career stages.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <strong class="text-slate-900 dark:text-white">Upgraded Process (Mini-Delphi):</strong> Expanding to N = 9 sets a robust threshold of <strong>I-CVI ≥ 0.78</strong> (7/9 experts agreeing; Polit et al., 2007), preventing one outlier from invalidating a relevant item. Collecting written qualitative feedback followed by a second rating round approximates a structured mini-Delphi review (Polit &amp; Beck, 2006).
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 5: REDESIGNED LNA ARCHITECTURE & INTERACTIVE BORICH      -->
+        <!-- ============================================================ -->
+        <section id="panel-redesign" role="tabpanel" aria-labelledby="tab-redesign" class="tab-content hidden space-y-6">
+
+            <!-- Interactive Borich WNS Calculator (Figure 1) -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-sky-200/80 dark:border-sky-900/60 shadow-sm space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Figure 1 · Interactive Model</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Dual-Scale Borich Needs Assessment Simulator</h2>
+                    </div>
+                    <span class="px-3 py-1 rounded-xl text-xs font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 max-w-full break-words">
+                        WNS = Importance × (Importance − Proficiency)
+                    </span>
+                </div>
+
+                <p class="text-sm text-slate-600 dark:text-slate-300">
+                    Test how replacing QEL's 9-point agree–disagree scale with Borich's (1980) dual 5-point scale prioritises L&amp;D investment toward high-importance competencies with genuine proficiency gaps. Example item: <em>“Setting project milestones and managing timelines.”</em>
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-center">
+                    <!-- Dimension A Slider -->
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
+                        <div class="flex justify-between items-center">
+                            <label for="profSlider" class="text-xs font-bold text-slate-700 dark:text-slate-200">Dimension A: Current Proficiency</label>
+                            <span id="profValue" class="text-sm font-extrabold text-indigo-600 dark:text-indigo-400">2</span>
+                        </div>
+                        <input id="profSlider" type="range" min="1" max="5" value="2" oninput="updateBorich()" class="w-full accent-indigo-600 cursor-pointer">
+                        <p id="profLabel" class="text-xs text-slate-500 dark:text-slate-400">2 = Advanced Beginner</p>
+                    </div>
+
+                    <!-- Dimension B Slider -->
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
+                        <div class="flex justify-between items-center">
+                            <label for="impSlider" class="text-xs font-bold text-slate-700 dark:text-slate-200">Dimension B: Role Importance</label>
+                            <span id="impValue" class="text-sm font-extrabold text-sky-600 dark:text-sky-400">5</span>
+                        </div>
+                        <input id="impSlider" type="range" min="1" max="5" value="5" oninput="updateBorich()" class="w-full accent-sky-600 cursor-pointer">
+                        <p id="impLabel" class="text-xs text-slate-500 dark:text-slate-400">5 = Essential / Critical</p>
+                    </div>
+
+                    <!-- Live Output -->
+                    <div class="p-4 rounded-2xl bg-[#063052] dark:bg-slate-800 text-white flex flex-col justify-center items-center text-center space-y-1">
+                        <span class="text-[11px] uppercase tracking-wider text-sky-200 font-bold">Weighted Need Score (WNS)</span>
+                        <span id="wnsScore" class="text-3xl font-extrabold text-sky-300">+15</span>
+                        <span id="wnsPriority" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/40">Critical Training Priority</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appendix C: Re-Drafted QEL LNA Questionnaire -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Appendix B &amp; C</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">Re-Drafted QuantumEdge Labs LNA Questionnaire</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                        Modular architecture with Part A (Role Branching), Part B (27 Common Core items across 5 clusters), Part C (Role-Specific Modules C1–C3), and Part D (Standalone Organisational Support).
+                    </p>
+                </div>
+
+                <!-- Part A: Role Identification -->
+                <div class="p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
+                    <h3 class="text-sm font-bold text-slate-900 dark:text-white">Part A: Individual Profile &amp; Role-Based Branching Logic</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <div>
+                            <p class="font-bold text-slate-500 uppercase tracking-wider mb-1.5">Department / Job Family</p>
+                            <div class="flex flex-wrap gap-1.5 text-slate-700 dark:text-slate-300">
+                                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">AI &amp; Computational Research</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Materials Science</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Software &amp; Data Engineering</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Product &amp; Process Engineering</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Project Management</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Ethics &amp; Compliance</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Operations &amp; Corporate Support</span>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="font-bold text-slate-500 uppercase tracking-wider mb-1.5">Job Level</p>
+                            <div class="flex flex-wrap gap-1.5 text-slate-700 dark:text-slate-300">
+                                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Individual Contributor / Technical Specialist</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Team Lead / Project Manager</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Executive / Department Head</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part B: Common Core Survey -->
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white">Part B: Common Core Competency Survey (27 Items · Dual 1–5 Scale)</h3>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">Completed by all QEL personnel</span>
+                    </div>
+
+                    <!-- Accordion Group 1 -->
+                    <details open class="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                        <summary class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 font-bold text-sm text-slate-900 dark:text-white cursor-pointer flex items-center justify-between">
+                            <span>1. Communication &amp; Interpersonal Effectiveness (C-01 to C-09)</span>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-400"></i>
+                        </summary>
+                        <div class="divide-y divide-slate-100 dark:divide-slate-800 text-xs sm:text-sm">
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-indigo-600 dark:text-indigo-400 shrink-0 w-24">C-01 (2, 13)</span><span>I communicate persuasively to secure alignment and buy-in from cross-functional stakeholders.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-indigo-600 dark:text-indigo-400 shrink-0 w-24">C-02 (4)</span><span>I convey complex ideas succinctly in brief operational updates.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-indigo-600 dark:text-indigo-400 shrink-0 w-24">C-03 (6)</span><span>I deliver difficult or sensitive technical messages constructively to internal and external partners.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-indigo-600 dark:text-indigo-400 shrink-0 w-24">C-04 (11, 47)</span><span>I adapt my interpersonal style to build effective working relationships across diverse project teams.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-indigo-600 dark:text-indigo-400 shrink-0 w-24">C-05 (14a)</span><span>I present ideas clearly and structure arguments logically in verbal briefings and presentations.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-indigo-600 dark:text-indigo-400 shrink-0 w-24">C-06 (14b, 25)</span><span>I write clear, concise, and logically structured technical reports and documentation.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-indigo-600 dark:text-indigo-400 shrink-0 w-24">C-07 (27, 29)</span><span>I facilitate open information sharing and build strategic alliances between organizational units.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-indigo-600 dark:text-indigo-400 shrink-0 w-24">C-08 (42)</span><span>I provide constructive performance feedback to peers and integrate received feedback to improve my own work.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-indigo-600 dark:text-indigo-400 shrink-0 w-24">C-09 (48)</span><span>I manage workplace disagreements and team conflicts constructively to reach mutually acceptable outcomes.</span></div>
+                        </div>
+                    </details>
+
+                    <!-- Accordion Group 2 -->
+                    <details class="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                        <summary class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 font-bold text-sm text-slate-900 dark:text-white cursor-pointer flex items-center justify-between">
+                            <span>2. Problem-Solving, Innovation &amp; Decision-Making (P-01 to P-05)</span>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-400"></i>
+                        </summary>
+                        <div class="divide-y divide-slate-100 dark:divide-slate-800 text-xs sm:text-sm">
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-sky-600 dark:text-sky-400 shrink-0 w-24">P-01 (7)</span><span>I adapt research and operational approaches effectively when unexpected technical obstacles arise.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-sky-600 dark:text-sky-400 shrink-0 w-24">P-02 (16, 37)</span><span>I make sound, evidence-based decisions under tight timelines and high uncertainty.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-sky-600 dark:text-sky-400 shrink-0 w-24">P-03 (20, 36)</span><span>I generate novel ideas, methodologies, or process improvements to advance technical solutions.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-sky-600 dark:text-sky-400 shrink-0 w-24">P-04 (21)</span><span>I evaluate competing alternative solutions using structured data and objective decision criteria.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-sky-600 dark:text-sky-400 shrink-0 w-24">P-05 (34, 45)</span><span>I synthesize complex information from academic literature, datasets, and industry reports to guide action.</span></div>
+                        </div>
+                    </details>
+
+                    <!-- Accordion Group 3 -->
+                    <details class="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                        <summary class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 font-bold text-sm text-slate-900 dark:text-white cursor-pointer flex items-center justify-between">
+                            <span>3. Task &amp; Personal Productivity Management (T-01 to T-05)</span>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-400"></i>
+                        </summary>
+                        <div class="divide-y divide-slate-100 dark:divide-slate-800 text-xs sm:text-sm">
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-teal-600 dark:text-teal-400 shrink-0 w-24">T-01 (9, 33)</span><span>I prioritize competing tasks and project deliverables systematically based on urgency and strategic value.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-teal-600 dark:text-teal-400 shrink-0 w-24">T-02 (10, Add 2)</span><span>I manage workflow interruptions while maintaining focus on core operational priorities.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-teal-600 dark:text-teal-400 shrink-0 w-24">T-03 (30, Add 1)</span><span>I use enterprise digital productivity tools and task-tracking systems to organize daily workflows.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-teal-600 dark:text-teal-400 shrink-0 w-24">T-04 (44)</span><span>I coordinate multiple concurrent task streams without compromising work quality or safety.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-teal-600 dark:text-teal-400 shrink-0 w-24">T-05 (32, Add 6)</span><span>I utilize strategic rest and stress-management techniques to sustain long-term performance and wellbeing.</span></div>
+                        </div>
+                    </details>
+
+                    <!-- Accordion Group 4 -->
+                    <details class="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                        <summary class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 font-bold text-sm text-slate-900 dark:text-white cursor-pointer flex items-center justify-between">
+                            <span>4. Technical, Digital &amp; Data Competency — General Core (D-01 to D-04)</span>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-400"></i>
+                        </summary>
+                        <div class="divide-y divide-slate-100 dark:divide-slate-800 text-xs sm:text-sm">
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-violet-600 dark:text-violet-400 shrink-0 w-24">D-01 (3)</span><span>I keep my technical knowledge updated regarding emerging industry standards and research developments.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-violet-600 dark:text-violet-400 shrink-0 w-24">D-02 (5)</span><span>I operate the primary digital platforms, scientific software, and technical tools required for my role.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-violet-600 dark:text-violet-400 shrink-0 w-24">D-03 (12, 22)</span><span>I proactively acquire new technical skills to support expanding job functions or team initiatives.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-violet-600 dark:text-violet-400 shrink-0 w-24">D-04 (35, 41)</span><span>I extract, process, and interpret data accurately using domain-appropriate analytical methods.</span></div>
+                        </div>
+                    </details>
+
+                    <!-- Accordion Group 5 -->
+                    <details class="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                        <summary class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 font-bold text-sm text-slate-900 dark:text-white cursor-pointer flex items-center justify-between">
+                            <span>5. Teamwork, Culture &amp; Organizational Governance (G-01 to G-04)</span>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-400"></i>
+                        </summary>
+                        <div class="divide-y divide-slate-100 dark:divide-slate-800 text-xs sm:text-sm">
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-rose-600 dark:text-rose-400 shrink-0 w-24">G-01 (1)</span><span>I apply core operational knowledge effectively to fulfil standard role requirements.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-rose-600 dark:text-rose-400 shrink-0 w-24">G-02 (23, 31)</span><span>I collaborate with colleagues to meet shared team goals and offer technical support when needed.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-rose-600 dark:text-rose-400 shrink-0 w-24">G-03 (26)</span><span>I foster an inclusive workplace environment that respects diverse perspectives across multi-disciplinary teams.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-rose-600 dark:text-rose-400 shrink-0 w-24">G-04 (28)</span><span>I execute my daily tasks in accordance with the organisation’s and relevant Singapore workplace safety and health (WSH) standards.</span></div>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- Part C: Interactive Specialised Role-Based Modules -->
+                <div class="space-y-4 pt-2">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white">Part C: Specialised Role-Based Modules (Dynamic Branching)</h3>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="switchModule('c1', this)" class="module-btn active px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 transition">C1: Project Leadership</button>
+                            <button onclick="switchModule('c2', this)" class="module-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 transition">C2: Ethics &amp; Compliance</button>
+                            <button onclick="switchModule('c3', this)" class="module-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 transition">C3: AI &amp; Data Engineering</button>
+                        </div>
+                    </div>
+
+                    <!-- Module C1 -->
+                    <div id="mod-c1" class="role-module rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                        <div class="px-5 py-3 bg-indigo-50/70 dark:bg-indigo-950/40 text-xs font-semibold text-indigo-800 dark:text-indigo-300">
+                            Assigned to: Project Managers, Team Leads, and Senior Engineers with oversight roles
+                        </div>
+                        <div class="divide-y divide-slate-100 dark:divide-slate-800 text-xs sm:text-sm">
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-indigo-600 dark:text-indigo-400 shrink-0 w-24">M-01 (18)</span><span>I construct detailed work breakdown structures, project timelines, and operational milestones.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-indigo-600 dark:text-indigo-400 shrink-0 w-24">M-02 (40)</span><span>I align cross-functional handoffs between research, software, and product engineering phases.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-indigo-600 dark:text-indigo-400 shrink-0 w-24">M-03 (49)</span><span>I allocate personnel, laboratory equipment, and technical resources effectively to meet delivery deadlines.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-indigo-600 dark:text-indigo-400 shrink-0 w-24">M-04 (Add 4)</span><span>I establish realistic, risk-adjusted project milestones to maintain steady delivery cadences.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-indigo-600 dark:text-indigo-400 shrink-0 w-24">M-05 (Add 5)</span><span>I manage project expenditure to execute operational goals within approved financial budgets.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-indigo-600 dark:text-indigo-400 shrink-0 w-24">M-06 (15, 39)</span><span>I apply contemporary team leadership models to mentor technical staff and support professional growth.</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Module C2 -->
+                    <div id="mod-c2" class="role-module hidden rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                        <div class="px-5 py-3 bg-rose-50/70 dark:bg-rose-950/40 text-xs font-semibold text-rose-800 dark:text-rose-300">
+                            Assigned to: Ethics &amp; Compliance Specialists, Regulatory Officers, and Research Quality Leads
+                        </div>
+                        <div class="divide-y divide-slate-100 dark:divide-slate-800 text-xs sm:text-sm">
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-rose-600 dark:text-rose-400 shrink-0 w-24">E-01 (43)</span><span>I audit research practices to ensure compliance with Singapore regulatory directives and AI ethics guidelines.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-rose-600 dark:text-rose-400 shrink-0 w-24">E-02 (Add 3)</span><span>I navigate formal organizational protocols and grievance mechanisms to address compliance concerns.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-rose-600 dark:text-rose-400 shrink-0 w-24">E-03 (28)</span><span>I implement risk mitigation frameworks for data governance, intellectual property, and biosafety protocols.</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Module C3 -->
+                    <div id="mod-c3" class="role-module hidden rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                        <div class="px-5 py-3 bg-sky-50/70 dark:bg-sky-950/40 text-xs font-semibold text-sky-800 dark:text-sky-300">
+                            Assigned to: AI Researchers, Computational Scientists, and Software/Data Engineers
+                        </div>
+                        <div class="divide-y divide-slate-100 dark:divide-slate-800 text-xs sm:text-sm">
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-sky-600 dark:text-sky-400 shrink-0 w-24">R-01 (5, 41)</span><span>I design, evaluate, and fine-tune machine learning and computational chemistry modeling architectures.</span></div>
+                            <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-sky-600 dark:text-sky-400 shrink-0 w-24">R-02 (35)</span><span>I construct scalable data pipelines to process raw experimental data for predictive materials discovery.</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part D: Standalone Organisational Support -->
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 flex flex-wrap justify-between items-center gap-2">
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Part D: Organisational Support &amp; Learning Context (Standalone)</h3>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">5-Point Agreement Scale (1 = Strongly Disagree … 5 = Strongly Agree)</span>
+                    </div>
+                    <div class="divide-y divide-slate-100 dark:divide-slate-800 text-xs sm:text-sm">
+                        <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-slate-600 dark:text-slate-400 shrink-0 w-24">S-01 (8)</span><span>I am provided with adequate learning resources, equipment, and dedicated time to participate in training.</span></div>
+                        <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-slate-600 dark:text-slate-400 shrink-0 w-24">S-02 (24)</span><span>QEL’s organizational culture actively encourages continuous learning and adaptability during operational change.</span></div>
+                        <div class="px-5 py-2.5 flex gap-3"><span class="font-mono font-bold text-slate-600 dark:text-slate-400 shrink-0 w-24">S-03 (New)</span><span>My direct line manager actively supports my professional development and training requests.</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 6: CONCLUSION, REFERENCES & AI STATEMENT                 -->
+        <!-- ============================================================ -->
+        <section id="panel-references" role="tabpanel" aria-labelledby="tab-references" class="tab-content hidden space-y-6">
+
+            <!-- Conclusion -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                    <i class="fa-solid fa-flag-checkered text-[#063052] dark:text-sky-400"></i>
+                    <span>Conclusion</span>
+                </h2>
+                <p class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+                    QEL’s draft questionnaire is a promising starting point, but it is not yet a robust LNA instrument suitable for confident deployment. Its main weaknesses are duplication, vague or double-barrelled items, uneven domain coverage, construct mixing, and an agree–disagree response format that does not align well with the logic of learning-needs diagnosis.
+                </p>
+                <p class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+                    The most academically defensible redesign is to create a modular LNA instrument comprising a common core of clearly defined competency domains together with role-specific supplements for specialised job families. Above all, current proficiency should be measured separately from development priority or role importance, so that QEL can identify meaningful training gaps rather than relying on blended attitudinal responses (Borich, 1980; Witkin &amp; Altschuld, 1995). Such a redesign improves content validity, interpretability, and strategic usefulness for workforce development planning in a complex Singapore R&amp;D environment.
+                </p>
+            </div>
+
+            <!-- Academic References -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i class="fa-solid fa-book text-indigo-500"></i>
+                    <span>References (APA 7th Edition)</span>
+                </h3>
+                <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pl-5 -indent-5 break-words [overflow-wrap:anywhere]">
+                    <li>Borich, G. D. (1980). A needs assessment model for conducting follow-up studies. <em>Journal of Teacher Education</em>, 31(3), 39–42. https://doi.org/10.1177/002248718003100310</li>
+                    <li>CASRAI. (2026). <em>Likert scale: Construction, examples &amp; analysis</em>. https://casrai.org/guides/likert-scale</li>
+                    <li>Chen, C. X., Lee, S. Y., &amp; Stevenson, H. W. (1995). Response style and cross-cultural comparisons of rating scales among East Asian and North American students. <em>Psychological Science</em>, 6(3), 170–175. https://doi.org/10.1111/j.1467-9280.1995.tb00327.x</li>
+                    <li>Cox, E. P. (1980). The optimal number of response alternatives for a scale: A review. <em>Journal of Marketing Research</em>, 17(4), 407–422. https://doi.org/10.1177/002224378001700401</li>
+                    <li>DeVellis, R. F. (2016). <em>Scale development: Theory and applications</em> (4th ed.). SAGE.</li>
+                    <li>DeVellis, R. F., &amp; Thorpe, C. T. (2021). <em>Scale development: Theory and applications</em> (5th ed.). SAGE.</li>
+                    <li>Goldstein, I. L., &amp; Ford, J. K. (2002). <em>Training in organizations: Needs assessment, development, and evaluation</em> (4th ed.). Wadsworth/Thomson Learning.</li>
+                    <li>Harzing, A.-W. (2006). Response styles in cross-national survey research: A 26-country study. <em>International Journal of Cross Cultural Management</em>, 6(2), 243–266. https://doi.org/10.1177/1470595806066332</li>
+                    <li>Ho, Y. Y., &amp; Lim, L. (2021). Targeting student learning needs: The development and preliminary validation of the Learning Needs Questionnaire for a diverse university student population. <em>Higher Education Research &amp; Development</em>, 40(7), 1452–1465. https://doi.org/10.1080/07294360.2020.1818062</li>
+                    <li>Kline, P. (2015). <em>A handbook of test construction: Introduction to psychometric design</em>. Routledge.</li>
+                    <li>Krosnick, J. A., &amp; Presser, S. (2010). Question and questionnaire design. In P. V. Marsden &amp; J. D. Wright (Eds.), <em>Handbook of survey research</em> (2nd ed., pp. 263–313). Emerald.</li>
+                    <li>Lawshe, C. H. (1975). A quantitative approach to content validity. <em>Personnel Psychology</em>, 28(4), 563–575. https://doi.org/10.1111/j.1744-6570.1975.tb01393.x</li>
+                    <li>Lynn, M. R. (1986). Determination and quantification of content validity. <em>Nursing Research</em>, 35(6), 382–385. https://doi.org/10.1097/00006199-198611000-00017</li>
+                    <li>McGehee, W., &amp; Thayer, P. W. (1961). <em>Training in business and industry</em>. Wiley.</li>
+                    <li>Polit, D. F., &amp; Beck, C. T. (2006). The content validity index: Are you sure you know what’s being reported? Critique and recommendations. <em>Research in Nursing &amp; Health</em>, 29(5), 489–497. https://doi.org/10.1002/nur.20147</li>
+                    <li>Polit, D. F., Beck, C. T., &amp; Owen, S. V. (2007). Is the CVI an acceptable indicator of content validity? Appraisal and recommendations. <em>Research in Nursing &amp; Health</em>, 30(4), 459–467. https://doi.org/10.1002/nur.20199</li>
+                    <li>Preston, C. C., &amp; Colman, A. M. (2000). Optimal number of response categories in rating scales: Reliability, validity, discriminating power, and respondent preferences. <em>Acta Psychologica</em>, 104(1), 1–15. https://doi.org/10.1016/S0001-6918(99)00050-5</li>
+                    <li>TASO. (2026). <em>Designing Likert scales</em>. https://taso.org.uk/libraryitem/designing-likert-scales/</li>
+                    <li>Witkin, B. R., &amp; Altschuld, J. W. (1995). <em>Planning and conducting needs assessments: A practical guide</em>. SAGE.</li>
+                </ul>
+            </div>
+
+            <!-- Statement on the Use of Generative AI -->
+            <div class="bg-slate-50 dark:bg-slate-900/70 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles text-sky-600 dark:text-sky-400"></i>
+                    <span>Statement on the Use of Generative AI</span>
+                </h3>
+                <p>
+                    <strong class="text-slate-800 dark:text-slate-200">Brainstorming and Drafting:</strong> Google Gemini (Google, 2026) and Anthropic Claude (Anthropic, 2026) were consulted to brainstorm conceptual frameworks, generate initial outlines, and synthesise preliminary draft segments. Output from both tools was critically reviewed, selected, and integrated into a consolidated first draft.
+                </p>
+                <p>
+                    <strong class="text-slate-800 dark:text-slate-200">Contextual Refinement and Structural Alignment:</strong> The draft underwent secondary refinement using Google Gemini to align generic concepts with localised Singaporean frameworks, specifically the SkillsFuture Singapore (SSG) Skills Frameworks (Critical Core Skills and Technical Skills &amp; Competencies) and the WSQ Training and Adult Education (TAE) Tracks.
+                </p>
+                <p>
+                    All final syntheses, theoretical evaluations, contextual applications, and critical arguments were independently reviewed, edited, and validated by the author, who assumes full responsibility for the integrity and accuracy of the submission.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================================================================ -->
+    <!-- FOOTER                                                           -->
+    <!-- ================================================================ -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800 py-6 mt-8 bg-white/70 dark:bg-slate-950/70 text-center text-xs text-slate-500 dark:text-slate-400">
+        <p>© 2026 Melvin Ho | Created using Google Gemini</p>
+    </footer>
+
+    <!-- ================================================================ -->
+    <!-- INTERACTIVE SCRIPT                                               -->
+    <!-- ================================================================ -->
+    <script>
+        const VALID_TABS = ['clusters', 'critique', 'validity', 'panel', 'redesign', 'references'];
+
+        function switchTab(tabId, shouldScroll = false) {
+            if (!VALID_TABS.includes(tabId)) tabId = 'clusters';
+
+            // Hide all panels and deactivate tab pills
+            document.querySelectorAll('.tab-content').forEach(p => {
+                p.classList.add('hidden');
+                p.classList.remove('panel-animate');
+            });
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.setAttribute('aria-selected', 'false');
+            });
+
+            // Sync top desktop header navigation links
+            document.querySelectorAll('.header-nav-link').forEach(link => {
+                link.classList.toggle('active', link.getAttribute('data-nav-tab') === tabId);
+            });
+
+            const panel = document.getElementById('panel-' + tabId);
+            const btn = document.getElementById('tab-' + tabId);
+
+            if (panel) {
+                panel.classList.remove('hidden');
+                void panel.offsetWidth;
+                panel.classList.add('panel-animate');
+            }
+            if (btn) {
+                btn.setAttribute('aria-selected', 'true');
+                btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+            }
+
+            if (shouldScroll) {
+                const anchor = document.getElementById('nav-anchor');
+                if (anchor) {
+                    const y = anchor.getBoundingClientRect().top + window.scrollY - 86;
+                    window.scrollTo({ top: y, behavior: 'smooth' });
+                }
+            }
+
+            try {
+                if (window.location.hash !== '#' + tabId) {
+                    history.replaceState(null, '', '#' + tabId);
+                }
+            } catch (e) {}
+
+            if (typeof gtag === 'function') {
+                gtag('event', 'bxl651_tab_view', { tab_name: tabId });
+            }
+        }
+
+        function switchModule(modId, clickedBtn) {
+            document.querySelectorAll('.module-btn').forEach(b => b.classList.remove('active'));
+            if (clickedBtn) clickedBtn.classList.add('active');
+
+            document.querySelectorAll('.role-module').forEach(m => m.classList.add('hidden'));
+            const target = document.getElementById('mod-' + modId);
+            if (target) target.classList.remove('hidden');
+        }
+
+        const PROF_LABELS = {
+            1: '1 = Novice',
+            2: '2 = Advanced Beginner',
+            3: '3 = Competent',
+            4: '4 = Proficient',
+            5: '5 = Expert'
+        };
+        const IMP_LABELS = {
+            1: '1 = Unimportant / Low',
+            2: '2 = Low / Moderate Importance',
+            3: '3 = Moderate / Important',
+            4: '4 = High / Very Important',
+            5: '5 = Essential / Critical'
+        };
+
+        function updateBorich() {
+            const prof = parseInt(document.getElementById('profSlider').value, 10);
+            const imp = parseInt(document.getElementById('impSlider').value, 10);
+            const wns = imp * (imp - prof);
+
+            document.getElementById('profValue').textContent = prof;
+            document.getElementById('impValue').textContent = imp;
+            document.getElementById('profLabel').textContent = PROF_LABELS[prof];
+            document.getElementById('impLabel').textContent = IMP_LABELS[imp];
+
+            const scoreEl = document.getElementById('wnsScore');
+            const badgeEl = document.getElementById('wnsPriority');
+            scoreEl.textContent = (wns > 0 ? '+' : '') + wns;
+
+            if (wns >= 10) {
+                badgeEl.textContent = 'Critical Training Priority';
+                badgeEl.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/40';
+            } else if (wns >= 4) {
+                badgeEl.textContent = 'Moderate Development Need';
+                badgeEl.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/40';
+            } else if (wns > 0) {
+                badgeEl.textContent = 'Low / Targeted Coaching';
+                badgeEl.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/40';
+            } else {
+                badgeEl.textContent = 'No Immediate Training Gap';
+                badgeEl.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-200 border border-teal-400/40';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateBorich();
+
+            const hash = window.location.hash.replace('#', '');
+            if (VALID_TABS.includes(hash)) switchTab(hash);
+        });
+    </script>
+</body>
+</html>
